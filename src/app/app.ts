@@ -12,7 +12,7 @@ import { grid } from '../core/share';
 import { parseProgress, streak, STORAGE_KEY, type Progress } from '../core/progress';
 import type { Theme } from '../core/tokens';
 import { MICRO_ART } from '../render/micros';
-import { blob, font, inside, rr, textBlock, type Ctx, type Rect } from '../render/draw';
+import { blob, font, inside, rr, textBlock, wrap, type Ctx, type Rect } from '../render/draw';
 import { play as sfx } from '../render/sfx';
 
 type Screen = 'menu' | 'play' | 'over' | 'album' | 'detail' | 'howto';
@@ -260,6 +260,7 @@ export function startApp(P: Platform, opts: AppOptions) {
   }
 
   // ---------- screens ----------
+  let cuePreview: { key: string; st: ReturnType<(typeof MICROS)[string]['init']> } | null = null;
   let menuStackH = 700, heroStackH = 560, btnStackH = 300;
   function drawMenu(w: number, h: number) {
     const wide = w >= 900 && w / h > 1.05;
@@ -420,7 +421,12 @@ export function startApp(P: Platform, opts: AppOptions) {
     ctx.scale(k, k);
     if (r.mod === 'mirror') { ctx.translate(STAGE_W, 0); ctx.scale(-1, 1); }
     if (r.micro && r.phase !== 'cue') MICRO_ART[currentId(r)](ctx, th, r.micro, loc);
-    else { ctx.fillStyle = th.panelAlt; ctx.fillRect(0, 0, STAGE_W, STAGE_H); }
+    else {
+      // Show the coming scene, dimmed, so the cue card sits over the real picture.
+      if (!cuePreview || cuePreview.key !== `${r.seed}:${r.idx}`) cuePreview = { key: `${r.seed}:${r.idx}`, st: MICROS[currentId(r)].init(makeRng(hashString(`preview:${r.seed}:${r.idx}`)), r.level) };
+      MICRO_ART[currentId(r)](ctx, th, cuePreview.st, loc);
+      ctx.fillStyle = th.dark; ctx.globalAlpha = 0.35; ctx.fillRect(0, 0, STAGE_W, STAGE_H); ctx.globalAlpha = 1;
+    }
     ctx.restore();
     if (th.outline) { ctx.strokeStyle = th.line; ctx.lineWidth = th.outline; rr(ctx, stageRect.x, stageRect.y, sw, sh, th.radius); ctx.stroke(); }
 
@@ -428,7 +434,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     if (r.phase === 'cue') {
       const p = Math.min(1, r.phaseT / 0.25);
       const s = 0.85 + 0.15 * (1 - (1 - p) ** 3);
-      const cw = Math.min(sw - 40, 600), ch = Math.min(sh - 40, 360);
+      const cw = Math.min(sw - 40, 600), ch = Math.min(sh - 40, wide ? 360 : 220);
       ctx.save();
       ctx.translate(stageRect.x + sw / 2, stageRect.y + sh / 2);
       ctx.scale(s, s);
@@ -437,12 +443,9 @@ export function startApp(P: Platform, opts: AppOptions) {
       if (r.idx > 0 && r.idx % 4 === 0) { textBlock(ctx, th, `⚡ ${M.speedUp}`, 0, y, cw - 40, { size: 22, align: 'center', color: th.brandInk, weight: 800 }); }
       y += 44;
       if (r.idx === 0 && r.mod !== 'none') textBlock(ctx, th, M.mods[r.mod], 0, y - 44, cw - 40, { size: 22, align: 'center', color: th.brandInk, weight: 800 });
-      if (wide) {
-        // The side panel already shows the phrase, so the card is just the instruction, large.
-        textBlock(ctx, th, idiom.cue, 0, y + 30, cw - 48, { size: 52, head: true, align: 'center', color: th.brandInk, maxLines: 2, min: 30 });
-      } else {
-        y += textBlock(ctx, th, idiom.phrase, 0, y, cw - 48, { size: loc === 'zh' ? 60 : 34, head: true, align: 'center', color: th.brandInk, maxLines: 3, min: 22 }) + 14;
-        textBlock(ctx, th, idiom.cue, 0, y, cw - 48, { size: 26, align: 'center', color: th.brandInk, weight: 800, maxLines: 2, min: 18 });
+      {
+        // The header or side panel already shows the phrase, so the card is just the instruction, large.
+        textBlock(ctx, th, idiom.cue, 0, y + (wide ? 30 : 10), cw - 48, { size: wide ? 52 : 40, head: true, align: 'center', color: th.brandInk, maxLines: 2, min: 30 });
       }
       ctx.restore();
     }
@@ -465,11 +468,18 @@ export function startApp(P: Platform, opts: AppOptions) {
       if (!wide) {
         const say = sayFor(currentId(r));
         const bw = Math.min(sw - 32, 560);
-        const bx = stageRect.x + (sw - bw) / 2, by = stageRect.y + sh * 0.62;
+        const ids = IDIOM_BY_ID[currentId(r)];
+        const extra = loc === 'zh' ? [`FR  ${ids.fr.say}`, `ES  ${ids.es.say}`] : [];
+        ctx.font = font(th, 17, false, 700);
+        const extraLines = extra.map((t) => Math.min(2, wrap(ctx, t, bw - 28).length));
+        const cardH = 120 + extraLines.reduce((a, n) => a + n * 23 + 6, 0);
+        const bx = stageRect.x + (sw - bw) / 2, by = Math.min(stageRect.y + sh * 0.62, stageRect.y + sh - cardH - 14);
         ctx.font = font(th, 22, true);
-        blob(ctx, th, () => rr(ctx, bx, by, bw, 120, th.radius), th.panel, 0.7);
+        blob(ctx, th, () => rr(ctx, bx, by, bw, cardH, th.radius), th.panel, 0.7);
         textBlock(ctx, th, say.label, bx + bw / 2, by + 14, bw - 32, { size: 17, align: 'center', color: th.inkSoft, weight: 700 });
         textBlock(ctx, th, say.text, bx + bw / 2, by + 42, bw - 32, { size: 24, align: 'center', head: true, maxLines: 2, min: 17 });
+        let ey = by + 108;
+        extra.forEach((t) => { ey += textBlock(ctx, th, t, bx + bw / 2, ey, bw - 28, { size: 17, align: 'center', maxLines: 2, min: 17, weight: 700, color: th.inkSoft, lh: 1.35 }) + 6; });
       }
     }
     void dt;
