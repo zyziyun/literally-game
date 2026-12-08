@@ -62,8 +62,10 @@ export function createMiniPlatform(api: MiniApi, name: 'wx' | 'tt'): Platform {
       return lang.startsWith('zh') ? 'zh' : lang.slice(0, 2);
     },
     setLocale: () => { /* stored by the app */ },
-    share: async ({ title, url }) => {
+    share: async ({ title: appTitle, text, url }) => {
       const query = url.includes('?') ? url.split('?')[1] : '';
+      // The card title carries the score line; the emoji grid does not render well in cards.
+      const title = (text || appTitle).split('\n')[0];
       shareText = { title, query };
       try { api.shareAppMessage({ title, query }); return 'shared'; } catch { return 'failed'; }
     },
