@@ -1,6 +1,6 @@
 // Every monetization and analytics ID lives here. All values are placeholders; the owner fills in real ones.
 export const CONFIG = {
-  siteUrl: 'https://literally-game.vercel.app',
+  siteUrl: 'https://idioms-literally.vercel.app',
   repoUrl: 'https://github.com/zyziyun/literally-game',
   web: {
     /** AdSense publisher ID like ca-pub-0000000000000000. Empty = slot shows a labelled placeholder. */
