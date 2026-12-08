@@ -94,6 +94,15 @@ export function textBlock(
     if (!o.maxLines || lines.length <= o.maxLines || size <= min) break;
     size -= 1;
   }
+  // Balance short headings so a single word is never left alone on the last line.
+  if ((o.head || o.align === 'center') && lines.length >= 2 && lines.length <= 3) {
+    let lo = maxW * 0.45, hi = maxW;
+    for (let k = 0; k < 12; k++) {
+      const mid = (lo + hi) / 2;
+      if (wrap(ctx, text, mid).length === lines.length) hi = mid; else lo = mid;
+    }
+    lines = wrap(ctx, text, hi);
+  }
   const lh = size * (o.lh ?? 1.3);
   ctx.fillStyle = o.color ?? th.ink;
   ctx.textAlign = o.align ?? 'left';

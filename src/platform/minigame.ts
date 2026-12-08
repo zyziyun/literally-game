@@ -3,7 +3,7 @@ import type { AudioCtxLike, Platform, PointerEvt } from './types';
 import { CONFIG } from '../config';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-type MiniApi = any;
+export type MiniApi = any;
 
 export function createMiniPlatform(api: MiniApi, name: 'wx' | 'tt'): Platform {
   const canvas = api.createCanvas();
