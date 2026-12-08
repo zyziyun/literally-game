@@ -62,7 +62,18 @@ export function font(th: Theme, px: number, head = false, weight?: number) {
 }
 
 /** Wrap text to a width. CJK breaks per character, other scripts per word. */
+const wrapCache = new Map<string, string[]>();
 export function wrap(ctx: Ctx, text: string, maxW: number): string[] {
+  const key = ctx.font + '|' + Math.round(maxW) + '|' + text;
+  const hit = wrapCache.get(key);
+  if (hit) return hit;
+  const out = wrapRaw(ctx, text, maxW);
+  if (wrapCache.size > 4000) wrapCache.clear();
+  wrapCache.set(key, out);
+  return out;
+}
+
+function wrapRaw(ctx: Ctx, text: string, maxW: number): string[] {
   const out: string[] = [];
   for (const para of text.split('\n')) {
     const cjk = /[　-鿿＀-￯]/.test(para);
@@ -85,6 +96,9 @@ export function textBlock(
   ctx: Ctx, th: Theme, text: string, x: number, y: number, maxW: number,
   o: { size: number; min?: number; head?: boolean; weight?: number; color?: string; align?: CanvasTextAlign; maxLines?: number; lh?: number },
 ): number {
+  const lkey = `${text}|${Math.round(maxW)}|${o.size}|${o.min}|${o.head}|${o.weight}|${o.maxLines}|${o.align}|${th.font}`;
+  const cached = layoutCache.get(lkey);
+  if (cached) return paint(ctx, th, cached.lines, cached.size, x, y, o);
   let size = o.size;
   let lines: string[] = [];
   const min = o.min ?? o.size * 0.7;
@@ -103,6 +117,14 @@ export function textBlock(
     }
     lines = wrap(ctx, text, hi);
   }
+  if (layoutCache.size > 3000) layoutCache.clear();
+  layoutCache.set(lkey, { lines, size });
+  return paint(ctx, th, lines, size, x, y, o);
+}
+
+const layoutCache = new Map<string, { lines: string[]; size: number }>();
+function paint(ctx: Ctx, th: Theme, lines: string[], size: number, x: number, y: number, o: { head?: boolean; weight?: number; color?: string; align?: CanvasTextAlign; lh?: number }) {
+  ctx.font = font(th, size, o.head, o.weight);
   const lh = size * (o.lh ?? 1.3);
   ctx.fillStyle = o.color ?? th.ink;
   ctx.textAlign = o.align ?? 'left';
