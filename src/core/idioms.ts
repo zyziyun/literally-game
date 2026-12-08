@@ -102,7 +102,7 @@ export const IDIOMS: Idiom[] = [
     id: 'thinice', chengyu: '如履薄冰', pinyin: 'rú lǚ bó bīng',
     zh: { phrase: '如履薄冰', cue: '只踩结实的冰！', say: '如履薄冰', meaning: '非常小心谨慎。', note: '出自《诗经》。英语的 on thin ice 画面一样，意思却是“处境危险”。' },
     en: { phrase: 'Walk on thin ice', cue: 'Solid ice only!', say: 'Walk on eggshells', meaning: 'Act with great care.', note: 'English “on thin ice” has the same picture but means you are in danger. The Chinese line, from the Book of Songs, means taking great care.' },
-    fr: { phrase: 'Marcher sur de la glace mince', cue: 'Que sur la glace solide !', say: 'Marcher sur des œufs', meaning: 'Agir avec une extrême prudence.', note: 'Cette image vient du Classique des vers. Le français marche sur des œufs, l’espagnol avance avec des pieds de plomb.' },
+    fr: { phrase: 'Marcher sur de la glace mince', cue: 'Marche sur la glace solide !', say: 'Marcher sur des œufs', meaning: 'Agir avec une extrême prudence.', note: 'Cette image vient du Classique des vers. Le français marche sur des œufs, l’espagnol avance avec des pieds de plomb.' },
     es: { phrase: 'Pisar hielo fino', cue: '¡Solo hielo firme!', say: 'Ir con pies de plomo', meaning: 'Actuar con muchísimo cuidado.', note: 'La imagen viene del Libro de los Cantares. El español avanza con pies de plomo y el francés camina sobre huevos.' },
   },
   {
@@ -110,11 +110,11 @@ export const IDIOMS: Idiom[] = [
     zh: { phrase: '打草惊蛇', cue: '慢慢走，别吵醒蛇！', say: '打草惊蛇', meaning: '行动不小心，惊动了对方。', note: '西语说“把猎物吓跑”，法语说“让人起了疑心”。' },
     en: { phrase: 'Beat the grass, startle the snake', cue: 'Sneak slowly!', say: 'Tip your hand', meaning: 'Alert your target before you are ready.', note: 'Spanish scares off the game instead: espantar la caza.' },
     fr: { phrase: 'Battre l’herbe, effrayer le serpent', cue: 'Avance doucement !', say: 'Mettre la puce à l’oreille', meaning: 'Éveiller les soupçons trop tôt.', note: 'L’espagnol, lui, fait fuir le gibier.' },
-    es: { phrase: 'Golpear la hierba, espantar la serpiente', cue: '¡Avanza despacio!', say: 'Espantar la caza', meaning: 'Echar algo a perder por precipitarse y alertar a quien no debía enterarse.', note: 'El chino espanta a una serpiente y el español, a toda la caza.' },
+    es: { phrase: 'Golpear la hierba, espantar la serpiente', cue: '¡Avanza despacio!', say: 'Espantar la caza', meaning: 'Arruinar un plan por actuar antes de tiempo.', note: 'El chino espanta a una serpiente y el español, a toda la caza.' },
   },
   {
     id: 'gold', chengyu: '沙里淘金', pinyin: 'shā lǐ táo jīn',
-    zh: { phrase: '沙里淘金', cue: '金子往下，沙子往上！', say: '沙里淘金', meaning: '从大量东西里挑出精华。', note: '英语和西语把麦粒和糠分开，法语把好麦子和杂草分开。' },
+    zh: { phrase: '沙里淘金', cue: '金子往下，沙子往上！', say: '沙里淘金', meaning: '从大量东西里挑出精华。', note: '英语把麦粒和糠分开，西语把麦粒和麦秆分开，法语把好麦子和杂草分开。' },
     en: { phrase: 'Pan for gold in the sand', cue: 'Gold down, sand up!', say: 'Separate the wheat from the chaff', meaning: 'Keep what is valuable, drop the rest.', note: 'French separates good grain from weeds instead of husks.' },
     fr: { phrase: 'Chercher de l’or dans le sable', cue: 'L’or en bas, le sable en haut !', say: 'Séparer le bon grain de l’ivraie', meaning: 'Distinguer ce qui a de la valeur.', note: 'L’anglais et l’espagnol séparent le grain de la paille.' },
     es: { phrase: 'Sacar oro de la arena', cue: '¡Oro abajo, arena arriba!', say: 'Separar el grano de la paja', meaning: 'Quedarse con lo valioso.', note: 'El francés separa el buen grano de la cizaña.' },

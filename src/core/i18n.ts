@@ -232,7 +232,7 @@ export const MESSAGES: Record<Locale, Msg> = {
     bonus: 'Mira un anuncio para 5 rondas extra',
     bonusDone: 'Rondas extra completadas',
     peek: 'Mira un anuncio para echar un vistazo',
-    friendDaily: (n) => `Un amigo hizo ${n}/10 hoy. Te toca.`,
+    friendDaily: (n) => `Un amigo sacó ${n}/10 hoy. Te toca.`,
     friendEndless: (n) => `Un amigo superó ${n} en esta partida. Supéralo.`,
     pinyin: 'Pinyin',
     literal: 'Al pie de la letra',
