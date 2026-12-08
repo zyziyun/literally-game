@@ -39,7 +39,7 @@ export function startApp(P: Platform, opts: AppOptions) {
   let reviving = false;
   let challenge: { seed: number; score: number } | null = null;
   if (q.mode === 'endless' && q.seed && /^\d+$/.test(q.seed)) challenge = { seed: Number(q.seed), score: Math.min(999, Number(q.score) || 0) };
-  const friendDaily = q.mode === 'daily' && /^\d+$/.test(q.score || '') ? Math.min(DAILY_LENGTH, Number(q.score)) : null;
+  const friendDaily = q.mode === 'daily' && /^\d+$/.test(q.score || '') && (!q.day || q.day === dayKey(Date.now())) ? Math.min(DAILY_LENGTH, Number(q.score)) : null;
 
   let btns: Btn[] = [];
   let focus = -1;
@@ -122,6 +122,8 @@ export function startApp(P: Platform, opts: AppOptions) {
     P.track('finish', { mode: r.mode, score: score(r) });
   }
 
+  const colon = () => (loc === 'fr' ? '\u00a0: ' : loc === 'zh' ? '：' : ': ');
+
   async function doShare() {
     const key = today();
     let text: string;
@@ -132,7 +134,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     } else {
       const d = progress.daily[key];
       text = M.shareText(d ? d.score : 0, DAILY_LENGTH, dayNumber(key), d ? d.grid : '');
-      url += `?mode=daily&score=${d ? d.score : 0}`;
+      url += `?mode=daily&day=${key}&score=${d ? d.score : 0}`;
     }
     const res = await P.share({ title: M.title, text, url });
     P.track('share', { result: res });
@@ -258,7 +260,7 @@ export function startApp(P: Platform, opts: AppOptions) {
   }
 
   // ---------- screens ----------
-  let menuStackH = 700;
+  let menuStackH = 700, heroStackH = 560, btnStackH = 300;
   function drawMenu(w: number, h: number) {
     const wide = w >= 900 && w / h > 1.05;
     const key = today();
@@ -267,7 +269,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     const heroW = wide ? Math.min(620, w * 0.48) : Math.min(560, w - 40);
     const heroX = wide ? Math.max(40, w * 0.06) : (w - heroW) / 2;
     // Narrow screens: center the stack vertically using last frame's measured height.
-    const y0 = wide ? Math.max(110, h * 0.18) : Math.max(96, Math.min(h * 0.22, (h - menuStackH) / 2));
+    const y0 = wide ? Math.max(100, (h - heroStackH) / 2) : Math.max(96, Math.min(h * 0.22, (h - menuStackH) / 2));
     let y = y0;
     // Title in the brand color with a hard shadow, sized to the column.
     let titleSize = wide ? 84 : 56;
@@ -306,7 +308,9 @@ export function startApp(P: Platform, opts: AppOptions) {
     const bw = wide ? Math.min(460, w - heroX - heroW - 120) : heroW;
     const bx = wide ? heroX + heroW + Math.max(60, (w - heroX - heroW - bw) / 2 - 20) : heroX;
     const bh = wide ? 76 : 64;
-    let by = wide ? Math.max(130, h * 0.24) : cardY + cardH + 24;
+    if (wide) heroStackH = cardY + cardH - y0;
+    let by = wide ? Math.max(100, (h - btnStackH) / 2) : cardY + cardH + 24;
+    const by0 = by;
     const gap = wide ? 20 : 14;
     if (friendDaily !== null && !doneToday) {
       by += textBlock(ctx, th, `⚔ ${M.friendDaily(friendDaily)}`, bx, by, bw, { size: 20, color: th.badInk, weight: 800, maxLines: 2 }) + 10;
@@ -324,9 +328,9 @@ export function startApp(P: Platform, opts: AppOptions) {
     button({ x: bx, y: by, w: half, h: bh }, `${M.album} ${progress.seen.length}/${IDIOMS.length}`, 'album', () => { albumScroll = 0; go('album'); }, 'secondary', wide ? 22 : 19);
     button({ x: bx + half + gap, y: by, w: half, h: bh }, M.howTo, 'howto', () => go('howto'), 'secondary', wide ? 22 : 19);
     by += bh + gap + 6;
-    if (!wide) menuStackH = by + 30 - y0;
+    if (!wide) menuStackH = by + 30 - y0; else btnStackH = by - by0;
     const st = streak(progress, key);
-    if (st > 0) textBlock(ctx, th, `🔥 ${M.streak}: ${st}`, bx + bw / 2, by, bw, { size: 20, align: 'center', color: th.inkSoft, weight: 700 });
+    if (st > 0) textBlock(ctx, th, `🔥 ${M.streak}${colon()}${st}`, bx + bw / 2, by, bw, { size: 20, align: 'center', color: th.inkSoft, weight: 700 });
     // Drawn last so keyboard focus starts on the main actions.
     langChip(w, 20);
     muteChip(w - 20 - 120 - 76, 20);
@@ -374,7 +378,11 @@ export function startApp(P: Platform, opts: AppOptions) {
         const say = sayFor(currentId(r));
         y += textBlock(ctx, th, say.label, px + 32, y, pw - 64, { size: 20, color: th.inkSoft, weight: 700 }) + 6;
         y += textBlock(ctx, th, say.text, px + 32, y, pw - 64, { size: 30, head: true, maxLines: 3 }) + 10;
-        textBlock(ctx, th, idiom.meaning, px + 32, y, pw - 64, { size: 22, color: th.inkSoft, maxLines: 3 });
+        y += textBlock(ctx, th, idiom.meaning, px + 32, y, pw - 64, { size: 22, color: th.inkSoft, maxLines: 3 }) + 16;
+        if (loc === 'zh') for (const l of ['fr', 'es'] as const) {
+          const idl = IDIOM_BY_ID[currentId(r)][l];
+          y += textBlock(ctx, th, `${LOCALE_NAMES[l]}  ${idl.say}`, px + 32, y, pw - 64, { size: 20, maxLines: 2, weight: 700 }) + 8;
+        }
       } else {
         const zh = IDIOM_BY_ID[currentId(r)];
         if (loc !== 'zh') y += textBlock(ctx, th, zh.chengyu, px + 32, y, pw - 64, { size: 72, head: true, color: th.brand, maxLines: 1 }) + 4;
@@ -429,8 +437,13 @@ export function startApp(P: Platform, opts: AppOptions) {
       if (r.idx > 0 && r.idx % 4 === 0) { textBlock(ctx, th, `⚡ ${M.speedUp}`, 0, y, cw - 40, { size: 22, align: 'center', color: th.brandInk, weight: 800 }); }
       y += 44;
       if (r.idx === 0 && r.mod !== 'none') textBlock(ctx, th, M.mods[r.mod], 0, y - 44, cw - 40, { size: 22, align: 'center', color: th.brandInk, weight: 800 });
-      y += textBlock(ctx, th, idiom.phrase, 0, y, cw - 48, { size: loc === 'zh' ? 60 : 34, head: true, align: 'center', color: th.brandInk, maxLines: 3, min: 22 }) + 14;
-      textBlock(ctx, th, idiom.cue, 0, y, cw - 48, { size: 26, align: 'center', color: th.brandInk, weight: 800, maxLines: 2, min: 18 });
+      if (wide) {
+        // The side panel already shows the phrase, so the card is just the instruction, large.
+        textBlock(ctx, th, idiom.cue, 0, y + 30, cw - 48, { size: 52, head: true, align: 'center', color: th.brandInk, maxLines: 2, min: 30 });
+      } else {
+        y += textBlock(ctx, th, idiom.phrase, 0, y, cw - 48, { size: loc === 'zh' ? 60 : 34, head: true, align: 'center', color: th.brandInk, maxLines: 3, min: 22 }) + 14;
+        textBlock(ctx, th, idiom.cue, 0, y, cw - 48, { size: 26, align: 'center', color: th.brandInk, weight: 800, maxLines: 2, min: 18 });
+      }
       ctx.restore();
     }
     if (r.phase === 'verdict' && r.played.length) {
@@ -606,13 +619,15 @@ export function startApp(P: Platform, opts: AppOptions) {
     y += textBlock(ctx, th, idm.chengyu, x, y, tw, { size: 56 * big + 8, head: true, maxLines: 1, min: 24 }) + 2;
     y += textBlock(ctx, th, idm.pinyin, x, y, tw, { size: wide ? 22 : 18, color: th.inkSoft }) + (wide ? 18 : 10);
     if (loc !== 'zh') {
-      y += textBlock(ctx, th, `${M.literal}: ${mine.phrase}`, x, y, tw, { size: wide ? 22 : 18, maxLines: 2, weight: 700 }) + 8;
+      y += textBlock(ctx, th, `${M.literal}${colon()}${mine.phrase}`, x, y, tw, { size: wide ? 22 : 18, maxLines: 2, weight: 700 }) + 8;
     }
-    y += textBlock(ctx, th, loc === 'zh' ? mine.meaning : `${M.sayLabel}: ${mine.say}`, x, y, tw, { size: wide ? 26 : 19, head: loc !== 'zh', maxLines: 3, min: 17 }) + 6;
+    y += textBlock(ctx, th, loc === 'zh' ? mine.meaning : `${M.sayLabel}${colon()}${mine.say}`, x, y, tw, { size: wide ? 26 : 19, head: loc !== 'zh', maxLines: 3, min: 17 }) + 6;
     if (loc !== 'zh') y += textBlock(ctx, th, mine.meaning, x, y, tw, { size: wide ? 20 : 17, color: th.inkSoft, maxLines: 2 }) + 6;
-    y += textBlock(ctx, th, mine.note, x, y, tw, { size: wide ? 20 : 17, maxLines: 5, lh: 1.4 }) + (wide ? 26 : 14);
+    y += textBlock(ctx, th, mine.note, x, y, tw, { size: wide ? 20 : 17, maxLines: wide ? 5 : 4, lh: 1.4 }) + (wide ? 26 : 14);
+    const btnH = wide ? 72 : 60, limit = h - btnH - 36;
     for (const l of others) {
       if (l === 'zh') continue;
+      if (y + (wide ? 70 : 56) > limit) break;
       textBlock(ctx, th, LOCALE_NAMES[l], x, y, tw, { size: 17, color: th.inkSoft, weight: 700 });
       y += 24;
       y += textBlock(ctx, th, idm[l].say, x, y, tw, { size: wide ? 24 : 18, head: true, maxLines: 2, min: 17 }) + (wide ? 16 : 10);
@@ -620,8 +635,8 @@ export function startApp(P: Platform, opts: AppOptions) {
     // Step through the album or play this idiom right away.
     const seenIds = IDIOMS.map((i) => i.id).filter((id) => progress.seen.includes(id));
     const at = seenIds.indexOf(detailId);
-    const bh = wide ? 72 : 60, by = Math.max(y + 12, h - bh - 24);
-    if (by + bh <= h - 8) {
+    const bh = btnH, by = Math.max(Math.min(y + 12, h - bh - 24), h - bh - 24);
+    {
       const bx = wide ? x : 20, bw = wide ? Math.min(tw, 620) : w - 40, side = bh + 12;
       const stepTo = (d: number) => { detailId = seenIds[(at + d + seenIds.length) % seenIds.length]; };
       if (seenIds.length > 1) button({ x: bx, y: by, w: bh + 8, h: bh }, '‹', 'prev', () => stepTo(-1), 'secondary', 28);
