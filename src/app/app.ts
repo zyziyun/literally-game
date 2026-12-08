@@ -5,7 +5,7 @@ import { CONFIG } from '../config';
 import { LOCALES, STAGE_W, STAGE_H, emptyInput, type Locale, type MicroInput, type Pt } from '../core/types';
 import { MESSAGES, LOCALE_NAMES, pickLocale, type Msg } from '../core/i18n';
 import { IDIOMS, IDIOM_BY_ID } from '../core/idioms';
-import { MICROS, MICRO_IDS } from '../core/micros';
+import { MICROS, MICRO_IDS, dailyPool } from '../core/micros';
 import { makeRng, dayKey, dayNumber, hashString } from '../core/rng';
 import { newRun, tick, dailyOrder, endlessOrder, dailyModifier, score, canRevive, revive, currentId, DAILY_LENGTH, BONUS_LENGTH, START_LIVES, type RunState } from '../core/run';
 import { grid } from '../core/share';
@@ -81,7 +81,7 @@ export function startApp(P: Platform, opts: AppOptions) {
   function startDaily() {
     const key = today();
     if (progress.daily[key]) { run = null; go('over'); return; }
-    run = newRun('daily', dailyOrder(MICRO_IDS, key), hashString('daily:' + key), dailyModifier(key));
+    run = newRun('daily', dailyOrder(dailyPool(key), key), hashString('daily:' + key), dailyModifier(key));
     P.track('start', { mode: 'daily' });
     go('play');
   }
@@ -157,7 +157,8 @@ export function startApp(P: Platform, opts: AppOptions) {
     if (e.kind === 'down') P.audio();
     if (playing) {
       const rawX = (e.x - stageRect.x) / stageRect.k;
-      const sp = { x: run!.mod === 'mirror' ? STAGE_W - rawX : rawX, y: (e.y - stageRect.y) / stageRect.k };
+      const rawY = (e.y - stageRect.y) / stageRect.k;
+      const sp = { x: run!.mod === 'mirror' ? STAGE_W - rawX : rawX, y: run!.mod === 'flip' ? STAGE_H - rawY : rawY };
       if (e.kind === 'down') {
         const b = hit(e.x, e.y);
         if (b) { pressed = b; return; }
@@ -287,7 +288,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     y += textBlock(ctx, th, M.tagline, heroX, y, heroW, { size: wide ? 26 : 20, color: th.inkSoft, maxLines: 3 }) + 20;
 
     // Today's teaser card: one idiom cycling through the four languages.
-    const teaserId = dailyOrder(MICRO_IDS, key)[0];
+    const teaserId = dailyOrder(dailyPool(key), key)[0];
     const idiom = IDIOM_BY_ID[teaserId];
     const cardH = wide ? 300 : 200;
     const cardW = heroW;
@@ -420,6 +421,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     ctx.translate(stageRect.x, stageRect.y);
     ctx.scale(k, k);
     if (r.mod === 'mirror') { ctx.translate(STAGE_W, 0); ctx.scale(-1, 1); }
+    if (r.mod === 'flip') { ctx.translate(0, STAGE_H); ctx.scale(1, -1); }
     if (r.micro && r.phase !== 'cue') MICRO_ART[currentId(r)](ctx, th, r.micro, loc);
     else {
       // Show the coming scene, dimmed, so the cue card sits over the real picture.
@@ -544,7 +546,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     y += bh + gap;
 
     // Idioms met this run, each a door into the album.
-    const ids = played.length ? Array.from(new Set(played.map((p) => p.id))) : dailyOrder(MICRO_IDS, key).filter((id) => progress.seen.includes(id));
+    const ids = played.length ? Array.from(new Set(played.map((p) => p.id))) : dailyOrder(dailyPool(key), key).filter((id) => progress.seen.includes(id));
     const lx = wide ? cx + colW + 60 : cx;
     const lw = wide ? w - lx - 40 : colW;
     let ly = wide ? 110 : y + 10;

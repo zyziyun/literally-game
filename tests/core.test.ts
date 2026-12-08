@@ -41,7 +41,7 @@ describe('daily run', () => {
     expect(dailyModifier('2026-12-08')).toBe('none');
     const seen = new Set<string>();
     for (let d = 9; d <= 31; d++) seen.add(dailyModifier(`2026-12-${String(d).padStart(2, '0')}`));
-    expect(seen).toEqual(new Set(['none', 'mirror', 'fast']));
+    expect(seen).toEqual(new Set(['none', 'mirror', 'fast', 'flip']));
   });
   it('speeds up every 4 rounds, with fast days one step ahead', () => {
     expect(speedFor(0)).toBe(1);
@@ -149,5 +149,14 @@ describe('pie judge', () => {
     expect(judgePie(circle(150)).roundness).toBeGreaterThan(0.95);
     expect(judgePie(circle(150, 40, 0.4)).roundness).toBeLessThan(0.78);
     expect(judgePie(circle(150).slice(0, 20)).coverage).toBeLessThan(0.85);
+  });
+});
+
+import { dailyPool, MICRO_IDS as ALL_IDS } from '../src/core/micros';
+describe('daily pool', () => {
+  it('keeps launch day on the original 24 and adds new games from 2026-12-09', () => {
+    expect(dailyPool('2026-12-08')).toHaveLength(24);
+    expect(dailyPool('2026-12-09')).toHaveLength(ALL_IDS.length);
+    expect(ALL_IDS.length).toBe(32);
   });
 });

@@ -4,8 +4,8 @@ import type { MicroInput, MicroSpec, MicroBase } from './types';
 
 export type Mode = 'daily' | 'endless' | 'bonus';
 /** One twist per day so the daily run feels different even when idioms repeat. */
-export type Modifier = 'none' | 'mirror' | 'fast';
-export const MODIFIERS: Modifier[] = ['none', 'mirror', 'fast'];
+export type Modifier = 'none' | 'mirror' | 'fast' | 'flip';
+export const MODIFIERS: Modifier[] = ['none', 'mirror', 'fast', 'flip'];
 export const BONUS_LENGTH = 5;
 export type Phase = 'cue' | 'play' | 'verdict' | 'over';
 

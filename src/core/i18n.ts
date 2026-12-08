@@ -38,7 +38,7 @@ export type Msg = {
   dailyNo: (n: number) => string;
   speedUp: string;
   sayLabel: string;
-  mods: Record<'none' | 'mirror' | 'fast', string>;
+  mods: Record<'none' | 'mirror' | 'fast' | 'flip', string>;
   bonus: string;
   bonusDone: string;
   peek: string;
@@ -87,7 +87,7 @@ export const MESSAGES: Record<Locale, Msg> = {
     dailyNo: (n) => `第 ${n} 期`,
     speedUp: '加速！',
     sayLabel: '英语里说',
-    mods: { none: '', mirror: '今日变化：镜像', fast: '今日变化：加速' },
+    mods: { none: '', mirror: '今日变化：镜像', fast: '今日变化：加速', flip: '今日变化：倒过来' },
     bonus: '看广告再玩 5 关',
     bonusDone: '加赛完成',
     peek: '看广告先睹为快',
@@ -134,7 +134,7 @@ export const MESSAGES: Record<Locale, Msg> = {
     dailyNo: (n) => `No. ${n}`,
     speedUp: 'Faster!',
     sayLabel: 'In English',
-    mods: { none: '', mirror: 'Today: mirror mode', fast: 'Today: fast mode' },
+    mods: { none: '', mirror: 'Today: mirror mode', fast: 'Today: fast mode', flip: 'Today: upside down' },
     bonus: 'Watch an ad for 5 bonus rounds',
     bonusDone: 'Bonus rounds done',
     peek: 'Watch an ad to peek',
@@ -181,7 +181,7 @@ export const MESSAGES: Record<Locale, Msg> = {
     dailyNo: (n) => `N° ${n}`,
     speedUp: 'Plus vite !',
     sayLabel: 'En français',
-    mods: { none: '', mirror: 'Aujourd’hui : mode miroir', fast: 'Aujourd’hui : mode rapide' },
+    mods: { none: '', mirror: 'Aujourd’hui : mode miroir', fast: 'Aujourd’hui : mode rapide', flip: 'Aujourd’hui : la tête en bas' },
     bonus: 'Une pub pour 5 manches bonus',
     bonusDone: 'Manches bonus terminées',
     peek: 'Une pub pour jeter un œil',
@@ -228,7 +228,7 @@ export const MESSAGES: Record<Locale, Msg> = {
     dailyNo: (n) => `N.º ${n}`,
     speedUp: '¡Más rápido!',
     sayLabel: 'En español',
-    mods: { none: '', mirror: 'Hoy: modo espejo', fast: 'Hoy: modo rápido' },
+    mods: { none: '', mirror: 'Hoy: modo espejo', fast: 'Hoy: modo rápido', flip: 'Hoy: al revés' },
     bonus: 'Mira un anuncio para 5 rondas extra',
     bonusDone: 'Rondas extra completadas',
     peek: 'Mira un anuncio para echar un vistazo',
