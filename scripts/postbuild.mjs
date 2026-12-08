@@ -1,4 +1,4 @@
-// After vite build: write one localized index.html per locale, plus sitemap, robots, privacy page and vercel-friendly copies.
+// After vite build: write one localized index.html per locale, plus sitemap, robots, privacy page for static hosting.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 const dist = new URL('../dist/', import.meta.url).pathname;
 const cfgSrc = await readFile(new URL('../src/config.ts', import.meta.url), 'utf8');
@@ -76,12 +76,12 @@ function page(l) {
   return base
     .replace(/<html lang="[^"]*">/, `<html lang="${s.lang}">`)
     .replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, head)
-    .replace(/<main id="noscript-copy">[\s\S]*?<\/main>/, `<main id="noscript-copy">\n  <h1>${esc(s.h1)}</h1>\n  <p>${esc(s.body)}</p>\n  <p><a href="/${l}/privacy.html">${esc(s.privacy)}</a></p>\n</main>`);
+    .replace(/<main id="noscript-copy">[\s\S]*?<\/main>/, `<main id="noscript-copy">\n  <h1>${esc(s.h1)}</h1>\n  <p>${esc(s.body)}</p>\n  <p><a href="/${l}/privacy">${esc(s.privacy)}</a></p>\n</main>`);
 }
 
 function privacy(l) {
   const s = SEO[l];
-  return `<!doctype html><html lang="${s.lang}"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${esc(s.privacy)} · ${esc(s.h1)}</title><link rel="canonical" href="${SITE}/${l}/privacy.html" /><style>body{font:18px/1.6 system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 20px;color:#1c2024}a{color:#3e63dd}</style></head><body><h1>${esc(s.privacy)}</h1><p>${esc(s.privacyBody)}</p><p><a href="/${l}/">${esc(s.back)}</a></p></body></html>`;
+  return `<!doctype html><html lang="${s.lang}"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>${esc(s.privacy)} · ${esc(s.h1)}</title><link rel="canonical" href="${SITE}/${l}/privacy" /><style>body{font:18px/1.6 system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 20px;color:#1c2024}a{color:#3e63dd}</style></head><body><h1>${esc(s.privacy)}</h1><p>${esc(s.privacyBody)}</p><p><a href="/${l}/">${esc(s.back)}</a></p></body></html>`;
 }
 
 for (const l of LOCS) {
@@ -89,7 +89,7 @@ for (const l of LOCS) {
   await writeFile(`${dist}${l}/index.html`, page(l));
   await writeFile(`${dist}${l}/privacy.html`, privacy(l));
 }
-// Root serves the English page; vercel.json redirects zh browsers to /zh/ via the client-side locale picker.
+// Root serves the English page; the client-side locale picker moves zh browsers to /zh/.
 await writeFile(dist + 'index.html', page('en'));
 const today = new Date().toISOString().slice(0, 10);
 await writeFile(dist + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${LOCS.map((l) => `  <url><loc>${SITE}/${l}/</loc><lastmod>${today}</lastmod>${LOCS.map((k) => `<xhtml:link rel="alternate" hreflang="${SEO[k].lang}" href="${SITE}/${k}/"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/en/"/></url>`).join('\n')}\n</urlset>\n`);
