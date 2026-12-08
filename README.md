@@ -2,7 +2,7 @@
 
 A daily browser mini-game. Each round is a Chinese idiom you act out literally in about four seconds, like fishing a needle out of the sea. Then you see how English, French and Spanish say the same thing.
 
-Play: https://idioms-literally.vercel.app/en/ · 中文版 https://idioms-literally.vercel.app/zh/
+Play: https://idioms-literally.pages.dev/en/ · 中文版 https://idioms-literally.pages.dev/zh/
 
 - 24 microgames, one per idiom
 - Daily run of 10 rounds, the same for everyone, with a daily twist: mirror or fast
