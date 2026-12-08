@@ -291,10 +291,10 @@ export function startApp(P: Platform, opts: AppOptions) {
     const tx = heroX + thumbS + 36, tw = cardW - thumbS - 54;
     const cycle = LOCALES[Math.floor(Date.now() / 1800) % 4];
     const mod = dailyModifier(key);
-    const modH = textBlock(ctx, th, mod === 'none' ? M.dailyNo(dayNumber(key)) : `${M.dailyNo(dayNumber(key))} · ${M.mods[mod].split(/[:：]/).pop()!.trim()}`, tx, cardY + 20, tw, { size: wide ? 20 : 17, color: th.inkSoft, weight: 700, maxLines: 2, min: 15 });
+    const modH = textBlock(ctx, th, mod === 'none' ? M.dailyNo(dayNumber(key)) : `${M.dailyNo(dayNumber(key))} · ${M.mods[mod].split(/[:：]/).pop()!.trim()}`, tx, cardY + 20, tw, { size: wide ? 20 : 17, color: th.inkSoft, weight: 700, maxLines: 2, min: 17 });
     const py = cardY + 20 + modH + (wide ? 14 : 8);
     const ph = textBlock(ctx, th, idiom[cycle].phrase, tx, py, tw, { size: wide ? 32 : 22, head: true, maxLines: wide ? 3 : 2, min: 17 });
-    if (cycle !== 'zh') textBlock(ctx, th, idiom.chengyu, tx, py + ph + 6, tw, { size: wide ? 30 : 20, head: true, color: th.brand, maxLines: 1, min: 16 });
+    if (cycle !== 'zh') textBlock(ctx, th, idiom.chengyu, tx, py + ph + 6, tw, { size: wide ? 30 : 20, head: true, color: th.brand, maxLines: 1, min: 17 });
     btns.push({ r: { x: heroX, y: cardY, w: cardW, h: cardH }, id: 'teaser', label: M.daily, act: startDaily });
     textBlock(ctx, th, LOCALE_NAMES[cycle], tx, cardY + cardH - (wide ? 44 : 36), tw, { size: wide ? 18 : 17, color: th.inkSoft });
 
@@ -352,7 +352,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     for (let i = 0; i < START_LIVES; i++) heart(30 + i * hg, top + 30, hs, i < r.lives);
     const prog = r.mode === 'daily' ? `${Math.min(r.idx + 1, r.order.length)}/${r.order.length}` : `${M.score} ${score(r)}`;
     const hudL = 30 + (START_LIVES - 1) * hg + hs + 12, hudR = w - 20 - 56 - 12;
-    textBlock(ctx, th, prog, (hudL + hudR) / 2, top + 14, hudR - hudL, { size: 24, align: 'center', weight: 800, maxLines: 1, min: 16 });
+    textBlock(ctx, th, prog, (hudL + hudR) / 2, top + 14, hudR - hudL, { size: 24, align: 'center', weight: 800, maxLines: 1, min: 17 });
     button({ x: w - 20 - 56, y: top, w: 56, h: 56 }, '✕', 'exit', () => { run = null; go('menu'); }, 'secondary', 24);
 
     const idiom = IDIOM_BY_ID[currentId(r)][loc];
@@ -384,7 +384,7 @@ export function startApp(P: Platform, opts: AppOptions) {
         const cx = px + 32 + dot / 2 + i * (dot + 8), cy = h - 32 - 150;
         blob(ctx, th, () => { ctx.beginPath(); ctx.arc(cx, cy, dot / 2, 0, Math.PI * 2); }, pl ? (pl.won ? th.ok : th.bad) : first + i === r.idx ? th.brandSoft : th.fur, 0.5);
       }
-      if (r.mod !== 'none') textBlock(ctx, th, M.mods[r.mod], px + 32, h - 32 - 104, pw - 64, { size: 20, color: th.badInk, weight: 800, maxLines: 1, min: 16 });
+      if (r.mod !== 'none') textBlock(ctx, th, M.mods[r.mod], px + 32, h - 32 - 104, pw - 64, { size: 20, color: th.badInk, weight: 800, maxLines: 1, min: 17 });
       timerBar(px + 32, h - 32 - 48, pw - 64, 20);
       area = { x: px + pw + 32, y: panelTop, w: w - (px + pw + 32) - 32, h: h - panelTop - 32 };
     } else {
@@ -566,7 +566,7 @@ export function startApp(P: Platform, opts: AppOptions) {
       const ts = cw * 0.62 - 16;
       if (seen) drawThumb(idm.id, x + (cw - ts) / 2, y + 12, ts);
       else textBlock(ctx, th, '?', x + cw / 2, y + 12 + ts / 2 - 30, cw, { size: 56, head: true, align: 'center', color: th.inkSoft });
-      textBlock(ctx, th, seen ? idm[loc].phrase : M.locked, x + cw / 2, y + ts + 22, cw - 20, { size: wide ? 20 : 17, align: 'center', maxLines: 2, min: 15, weight: 700, color: seen ? th.ink : th.inkSoft });
+      textBlock(ctx, th, seen ? idm[loc].phrase : M.locked, x + cw / 2, y + ts + 22, cw - 20, { size: wide ? 20 : 17, align: 'center', maxLines: 2, min: 17, weight: 700, color: seen ? th.ink : th.inkSoft });
     });
     ctx.restore();
   }
@@ -603,14 +603,14 @@ export function startApp(P: Platform, opts: AppOptions) {
     if (loc !== 'zh') {
       y += textBlock(ctx, th, `${M.literal}: ${mine.phrase}`, x, y, tw, { size: wide ? 22 : 18, maxLines: 2, weight: 700 }) + 8;
     }
-    y += textBlock(ctx, th, loc === 'zh' ? mine.meaning : `${M.sayLabel}: ${mine.say}`, x, y, tw, { size: wide ? 26 : 19, head: loc !== 'zh', maxLines: 3, min: 16 }) + 6;
+    y += textBlock(ctx, th, loc === 'zh' ? mine.meaning : `${M.sayLabel}: ${mine.say}`, x, y, tw, { size: wide ? 26 : 19, head: loc !== 'zh', maxLines: 3, min: 17 }) + 6;
     if (loc !== 'zh') y += textBlock(ctx, th, mine.meaning, x, y, tw, { size: wide ? 20 : 17, color: th.inkSoft, maxLines: 2 }) + 6;
     y += textBlock(ctx, th, mine.note, x, y, tw, { size: wide ? 20 : 17, maxLines: 5, lh: 1.4 }) + (wide ? 26 : 14);
     for (const l of others) {
       if (l === 'zh') continue;
       textBlock(ctx, th, LOCALE_NAMES[l], x, y, tw, { size: 17, color: th.inkSoft, weight: 700 });
       y += 24;
-      y += textBlock(ctx, th, idm[l].say, x, y, tw, { size: wide ? 24 : 18, head: true, maxLines: 2, min: 15 }) + (wide ? 16 : 10);
+      y += textBlock(ctx, th, idm[l].say, x, y, tw, { size: wide ? 24 : 18, head: true, maxLines: 2, min: 17 }) + (wide ? 16 : 10);
     }
     // Step through the album or play this idiom right away.
     const seenIds = IDIOMS.map((i) => i.id).filter((id) => progress.seen.includes(id));
@@ -645,7 +645,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     examples.forEach((id, i) => {
       const ex = x + i * (es + 12);
       drawThumb(id, ex, y, es);
-      textBlock(ctx, th, IDIOM_BY_ID[id][loc].cue, ex + es / 2, y + es + 8, es, { size: wide ? 19 : 17, align: 'center', maxLines: 2, min: 14, weight: 700 });
+      textBlock(ctx, th, IDIOM_BY_ID[id][loc].cue, ex + es / 2, y + es + 8, es, { size: wide ? 19 : 17, align: 'center', maxLines: 2, min: 17, weight: 700 });
     });
     y += es + 70;
     button({ x, y: Math.min(y, h - 90), w: Math.min(cw, 460), h: 68 }, M.play, 'go', startDaily);
