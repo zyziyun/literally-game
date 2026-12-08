@@ -290,8 +290,8 @@ export function startApp(P: Platform, opts: AppOptions) {
     const tx = heroX + thumbS + 36, tw = cardW - thumbS - 54;
     const cycle = LOCALES[Math.floor(Date.now() / 1800) % 4];
     const mod = dailyModifier(key);
-    textBlock(ctx, th, mod === 'none' ? M.dailyNo(dayNumber(key)) : `${M.dailyNo(dayNumber(key))} · ${M.mods[mod].split(/[:：]/).pop()!.trim()}`, tx, cardY + 20, tw, { size: wide ? 20 : 17, color: th.inkSoft, weight: 700, maxLines: 1, min: 15 });
-    textBlock(ctx, th, idiom[cycle].phrase, tx, cardY + (wide ? 56 : 46), tw, { size: wide ? 32 : 22, head: true, maxLines: 3, min: 17 });
+    const modH = textBlock(ctx, th, mod === 'none' ? M.dailyNo(dayNumber(key)) : `${M.dailyNo(dayNumber(key))} · ${M.mods[mod].split(/[:：]/).pop()!.trim()}`, tx, cardY + 20, tw, { size: wide ? 20 : 17, color: th.inkSoft, weight: 700, maxLines: 2, min: 15 });
+    textBlock(ctx, th, idiom[cycle].phrase, tx, cardY + 20 + modH + (wide ? 14 : 8), tw, { size: wide ? 32 : 22, head: true, maxLines: wide ? 3 : 2, min: 17 });
     textBlock(ctx, th, LOCALE_NAMES[cycle], tx, cardY + cardH - (wide ? 44 : 36), tw, { size: wide ? 18 : 17, color: th.inkSoft });
 
     // Actions.
@@ -341,9 +341,11 @@ export function startApp(P: Platform, opts: AppOptions) {
     const wide = w >= 900 && w / h > 1.05;
     const top = 16;
     // Top bar: lives, progress, exit.
-    for (let i = 0; i < START_LIVES; i++) heart(32 + i * 46, top + 30, 34, i < r.lives);
+    const hs = w < 520 ? 28 : 34, hg = w < 520 ? 38 : 46;
+    for (let i = 0; i < START_LIVES; i++) heart(30 + i * hg, top + 30, hs, i < r.lives);
     const prog = r.mode === 'daily' ? `${Math.min(r.idx + 1, r.order.length)}/${r.order.length}` : `${M.score} ${score(r)}`;
-    textBlock(ctx, th, prog, w / 2, top + 12, 300, { size: 24, align: 'center', weight: 800 });
+    const hudL = 30 + (START_LIVES - 1) * hg + hs + 12, hudR = w - 20 - 56 - 12;
+    textBlock(ctx, th, prog, (hudL + hudR) / 2, top + 14, hudR - hudL, { size: 24, align: 'center', weight: 800, maxLines: 1, min: 16 });
     button({ x: w - 20 - 56, y: top, w: 56, h: 56 }, '✕', 'exit', () => { run = null; go('menu'); }, 'secondary', 24);
 
     const idiom = IDIOM_BY_ID[currentId(r)][loc];
@@ -665,6 +667,9 @@ export function startApp(P: Platform, opts: AppOptions) {
   // Exposed for tests and debugging only.
   return {
     state: () => ({ screen, loc, run, progress, langOpen, buttons: btns.map((b) => ({ id: b.id, label: b.label, ...b.r })), stage: stageRect }),
+    /** Start a run with a fixed list of microgames, for screenshots and end-to-end tests. */
+    startCustom: (ids: string[], seed = 1) => { run = newRun('endless', ids.filter((id) => MICROS[id]), seed); go('play'); },
+    goTo: (s: Screen, id?: string) => { if (id) detailId = id; go(s); },
   };
 }
 
