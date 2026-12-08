@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
-<title>Literally: act out idioms in 4-second microgames</title>
-<meta name="description" content="A daily browser mini-game: every round is an idiom you act out literally. Find the needle in the haystack, kill two birds with one stone. Plays in English, 中文, français and español." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Idioms, Literally: Chinese idioms as 4-second microgames</title>
+<meta name="description" content="A daily browser mini-game. Each round is a Chinese idiom you act out literally, then you see how English says it." />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
@@ -12,6 +12,8 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #banner { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: min(728px, 100%); min-height: 0; }
   #noscript-copy { font: 18px/1.5 system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; }
+  .booted #noscript-copy { position: fixed; inset: 0; margin: 0; z-index: -1; pointer-events: none; }
+  .booted canvas { position: relative; z-index: 1; }
 </style>
 </head>
 <body>
@@ -19,8 +21,8 @@
 <div id="live" class="sr" aria-live="polite"></div>
 <div id="banner" hidden><!--ADSENSE--></div>
 <main id="noscript-copy">
-  <h1>Literally</h1>
-  <p>Every round is an idiom you act out literally, in about four seconds. Ten rounds a day, same for everyone, plus an endless mode and an album of idioms in four languages.</p>
+  <h1>Idioms, Literally</h1>
+  <p>Each round is a Chinese idiom you act out literally in about four seconds. Ten rounds a day, the same for everyone.</p>
 </main>
 <script type="module" src="/src/shells/web.ts"></script>
 </body>

@@ -9,4 +9,4 @@ const P = createWebPlatform(canvas, live, banner);
 document.body.style.background = theme.bg;
 const app = startApp(P, { theme });
 (window as unknown as { __game: typeof app }).__game = app;
-document.getElementById('noscript-copy')?.remove();
+document.documentElement.classList.add('booted');
