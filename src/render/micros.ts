@@ -220,7 +220,12 @@ const bell: Draw = (ctx, th, s: BellState) => {
   else if (s.look === 'turning') { eye(ctx, th, 330, 240, 5); eye(ctx, th, 390, 240, 5); line(ctx, th, [310, 215, 350, 225], 5); line(ctx, th, [370, 225, 410, 215], 5); }
   else { blob(ctx, th, () => circle(ctx, 330, 240, 16), th.white); blob(ctx, th, () => circle(ctx, 390, 240, 16), th.white); eye(ctx, th, 330, 242, 8); eye(ctx, th, 390, 242, 8); }
   person(ctx, th, s.x, 740, 1, true);
-  if (s.moving) { ctx.globalAlpha = 0.4; line(ctx, th, [s.x - 70, 690, s.x - 110, 690], 6); line(ctx, th, [s.x - 70, 650, s.x - 100, 650], 6); ctx.globalAlpha = 1; }
+  if (s.moving) {
+    ctx.globalAlpha = 0.4; line(ctx, th, [s.x - 70, 690, s.x - 110, 690], 6); line(ctx, th, [s.x - 70, 650, s.x - 100, 650], 6); ctx.globalAlpha = 1;
+    // The bell rings with every step. He cannot hear it, the guard can.
+    ctx.strokeStyle = th.line; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    for (let i = 1; i <= 3; i++) { const r = 40 + i * 26 + Math.sin(s.t * 18) * 4; ctx.beginPath(); ctx.arc(BELL_X + 10, 570, r, -0.6, 0.6); ctx.stroke(); ctx.beginPath(); ctx.arc(BELL_X + 10, 570, r, Math.PI - 0.6, Math.PI + 0.6); ctx.stroke(); }
+  }
 };
 
 function sheep(ctx: Ctx, th: Theme, x: number, y: number, a: number) {
