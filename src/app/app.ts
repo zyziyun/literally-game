@@ -261,8 +261,6 @@ export function startApp(P: Platform, opts: AppOptions) {
     const wide = w >= 900 && w / h > 1.05;
     const key = today();
     const doneToday = progress.daily[key];
-    langChip(w, 20);
-    muteChip(w - 20 - 120 - 76, 20);
 
     const heroW = wide ? Math.min(620, w * 0.48) : Math.min(560, w - 40);
     const heroX = wide ? Math.max(40, w * 0.06) : (w - heroW) / 2;
@@ -324,6 +322,9 @@ export function startApp(P: Platform, opts: AppOptions) {
     by += bh + gap + 6;
     const st = streak(progress, key);
     if (st > 0) textBlock(ctx, th, `🔥 ${M.streak}: ${st}`, bx + bw / 2, by, bw, { size: 20, align: 'center', color: th.inkSoft, weight: 700 });
+    // Drawn last so keyboard focus starts on the main actions.
+    langChip(w, 20);
+    muteChip(w - 20 - 120 - 76, 20);
   }
 
   function drawThumb(id: string, x: number, y: number, s: number) {
