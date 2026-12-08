@@ -1,0 +1,24 @@
+{
+  "name": "literally-game",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "e2e": "playwright test",
+    "tokens": "node scripts/gen-tokens.mjs",
+    "build:mini": "node scripts/build-mini.mjs"
+  },
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@material/material-color-utilities": "^0.4.0",
+    "@playwright/test": "1.65",
+    "@radix-ui/colors": "^3.0.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
