@@ -1,0 +1,180 @@
+// Every microgame acts out one Chinese 成语 literally. The art always shows the Chinese picture.
+// Per locale: `phrase` is the round headline (the 成语 itself in zh, its literal picture elsewhere),
+// `cue` is the short action, `say` is how this language expresses the same meaning, `note` is the story.
+import type { Locale } from './types';
+
+export type IdiomText = { phrase: string; cue: string; say: string; meaning: string; note: string };
+export type Idiom = { id: string; chengyu: string; pinyin: string } & Record<Locale, IdiomText>;
+
+export const IDIOMS: Idiom[] = [
+  {
+    id: 'needle', chengyu: '大海捞针', pinyin: 'dà hǎi lāo zhēn',
+    zh: { phrase: '大海捞针', cue: '找出那根针！', say: '大海捞针', meaning: '比喻东西极难找到。', note: '中文在整片大海里捞，英语、法语、西语都是在干草堆里找。' },
+    en: { phrase: 'Fish a needle out of the sea', cue: 'Find the needle!', say: 'A needle in a haystack', meaning: 'Something almost impossible to find.', note: 'Chinese searches the whole sea. English, French and Spanish settle for a haystack.' },
+    fr: { phrase: 'Repêcher une aiguille dans la mer', cue: 'Trouve l’aiguille !', say: 'Chercher une aiguille dans une botte de foin', meaning: 'Chercher une chose presque introuvable.', note: 'Le chinois fouille toute la mer. Le français, l’anglais et l’espagnol se contentent d’une botte de foin.' },
+    es: { phrase: 'Pescar una aguja en el mar', cue: '¡Encuentra la aguja!', say: 'Buscar una aguja en un pajar', meaning: 'Buscar algo casi imposible de encontrar.', note: 'El chino busca en todo el mar. El español, el inglés y el francés se conforman con un pajar.' },
+  },
+  {
+    id: 'twobirds', chengyu: '一箭双雕', pinyin: 'yí jiàn shuāng diāo',
+    zh: { phrase: '一箭双雕', cue: '一箭射中两只！', say: '一箭双雕', meaning: '做一件事，得到两个好处。', note: '出自《北史》：长孙晟一箭射下两只雕。英语、西语用一块石头打两只鸟，法语只说一块石头打两下。' },
+    en: { phrase: 'One arrow, two eagles', cue: 'One shot, both birds!', say: 'Kill two birds with one stone', meaning: 'Get two things done with one action.', note: 'From the story of the archer Zhangsun Sheng, who brought down two eagles with a single arrow. Here the birds only see stars.' },
+    fr: { phrase: 'Une flèche, deux aigles', cue: 'Un tir, deux oiseaux !', say: 'Faire d’une pierre deux coups', meaning: 'Obtenir deux résultats en une seule action.', note: 'D’après l’histoire de l’archer Zhangsun Sheng, qui abattit deux aigles d’une seule flèche. Ici, les oiseaux voient juste trente-six chandelles.' },
+    es: { phrase: 'Una flecha, dos águilas', cue: '¡Un tiro, dos pájaros!', say: 'Matar dos pájaros de un tiro', meaning: 'Conseguir dos cosas con una sola acción.', note: 'Viene de la historia del arquero Zhangsun Sheng, que derribó dos águilas con una sola flecha. Aquí los pájaros solo ven estrellitas.' },
+  },
+  {
+    id: 'drip', chengyu: '水滴石穿', pinyin: 'shuǐ dī shí chuān',
+    zh: { phrase: '水滴石穿', cue: '快点滴水！', say: '水滴石穿', meaning: '力量虽小，坚持下去就能成功。', note: '宋代张乖崖说“绳锯木断，水滴石穿”。拉丁语也有同样的话：gutta cavat lapidem。' },
+    en: { phrase: 'Dripping water bores through stone', cue: 'Tap to drip!', say: 'Constant dripping wears away the stone', meaning: 'Small efforts, repeated, win in the end.', note: 'One of the rare sayings with the same picture everywhere. Latin had it too: gutta cavat lapidem.' },
+    fr: { phrase: 'La goutte d’eau perce la pierre', cue: 'Fais goutter !', say: 'Goutte à goutte, l’eau creuse la pierre', meaning: 'De petits efforts répétés finissent par payer.', note: 'Une des rares images communes aux quatre langues. Le latin disait déjà gutta cavat lapidem.' },
+    es: { phrase: 'La gota de agua atraviesa la piedra', cue: '¡Toca para gotear!', say: 'La gota de agua horada la piedra', meaning: 'Los pequeños esfuerzos constantes acaban dando fruto.', note: 'Una de las pocas imágenes iguales en los cuatro idiomas. En latín ya se decía gutta cavat lapidem.' },
+  },
+  {
+    id: 'rain', chengyu: '倾盆大雨', pinyin: 'qīng pén dà yǔ',
+    zh: { phrase: '倾盆大雨', cue: '别被淋到！', say: '倾盆大雨', meaning: '雨大得像用盆往下倒。', note: '英语下的是猫和狗，法语下绳子，西语下水罐。' },
+    en: { phrase: 'Rain poured from a basin', cue: 'Stay dry!', say: 'It’s raining cats and dogs', meaning: 'It is raining very hard.', note: 'Chinese tips a whole basin. French rains ropes and Spanish rains jugs.' },
+    fr: { phrase: 'Une pluie versée à la bassine', cue: 'Reste au sec !', say: 'Il pleut des cordes', meaning: 'Il pleut très fort.', note: 'Le chinois renverse une bassine entière. L’anglais fait pleuvoir des chats et des chiens, l’espagnol des cruches.' },
+    es: { phrase: 'Lluvia a palanganas', cue: '¡No te mojes!', say: 'Llueve a cántaros', meaning: 'Llueve muchísimo.', note: 'El chino vuelca una palangana entera. En inglés llueven perros y gatos, en francés cuerdas.' },
+  },
+  {
+    id: 'snakelegs', chengyu: '画蛇添足', pinyin: 'huà shé tiān zú',
+    zh: { phrase: '画蛇添足', cue: '别碰！', say: '画蛇添足', meaning: '做多余的事，反而坏了事。', note: '出自《战国策》：几个人比赛画蛇赢一壶酒，先画完的人给蛇添了脚，酒被别人拿走了。' },
+    en: { phrase: 'Draw legs on a snake', cue: 'Don’t touch!', say: 'Gild the lily', meaning: 'Spoil something by adding what it doesn’t need.', note: 'In the old story, men race to draw a snake for a jug of wine. The fastest adds legs, and loses the wine.' },
+    fr: { phrase: 'Ajouter des pattes au serpent', cue: 'Ne touche à rien !', say: 'Le mieux est l’ennemi du bien', meaning: 'À vouloir trop améliorer, on gâche tout.', note: 'Dans la vieille histoire, des hommes font la course pour dessiner un serpent et gagner une cruche de vin. Le plus rapide ajoute des pattes et perd le vin.' },
+    es: { phrase: 'Ponerle patas a la serpiente', cue: '¡No toques nada!', say: 'Lo mejor es enemigo de lo bueno', meaning: 'Querer mejorar algo de más acaba estropeándolo.', note: 'En la historia, varios hombres compiten por dibujar una serpiente y ganar una jarra de vino. El más rápido le añade patas y pierde el vino.' },
+  },
+  {
+    id: 'stump', chengyu: '守株待兔', pinyin: 'shǒu zhū dài tù',
+    zh: { phrase: '守株待兔', cue: '让兔子撞上树桩！', say: '守株待兔', meaning: '不主动努力，只等好运自己上门。', note: '出自《韩非子》：宋国农夫看见兔子撞死在树桩上，就丢下农具，天天守着树桩等下一只。' },
+    en: { phrase: 'Wait by the stump for a rabbit', cue: 'Block the rabbit!', say: 'Wait for it to fall into your lap', meaning: 'Wait for luck instead of working for it.', note: 'From Han Feizi: a farmer saw a rabbit run into a stump, dropped his plough, and waited by the stump for the next one.' },
+    fr: { phrase: 'Attendre le lièvre près de la souche', cue: 'Bloque le lièvre !', say: 'Attendre que les alouettes vous tombent toutes rôties dans le bec', meaning: 'Attendre la chance au lieu de la provoquer.', note: 'Chez Han Feizi, un paysan voit un lièvre se briser le cou contre une souche, lâche sa charrue et attend le suivant près de la souche.' },
+    es: { phrase: 'Esperar al conejo junto al tocón', cue: '¡Bloquea al conejo!', say: 'Esperar a que te caiga del cielo', meaning: 'Esperar la suerte en vez de buscarla.', note: 'Según Han Feizi, un campesino vio a un conejo chocar contra un tocón, dejó el arado y se quedó esperando al siguiente.' },
+  },
+  {
+    id: 'bell', chengyu: '掩耳盗铃', pinyin: 'yǎn ěr dào líng',
+    zh: { phrase: '掩耳盗铃', cue: '他睡着时再动！', say: '掩耳盗铃', meaning: '自己骗自己。', note: '出自《吕氏春秋》：小偷偷钟怕响，捂住自己的耳朵，以为别人也听不见。英法西三种语言用的是把头埋进沙里的鸵鸟。' },
+    en: { phrase: 'Cover your ears to steal the bell', cue: 'Move while he sleeps!', say: 'Bury your head in the sand', meaning: 'Pretend a problem isn’t there.', note: 'A thief covers his own ears so the bell makes no sound, sure that nobody else hears it either.' },
+    fr: { phrase: 'Se boucher les oreilles pour voler la cloche', cue: 'Bouge quand il dort !', say: 'Faire l’autruche', meaning: 'Refuser de voir la réalité.', note: 'Un voleur se bouche les oreilles pour ne pas entendre la cloche, persuadé que personne d’autre ne l’entend.' },
+    es: { phrase: 'Taparse los oídos para robar la campana', cue: '¡Muévete si duerme!', say: 'Esconder la cabeza como el avestruz', meaning: 'Hacer como si un problema no existiera.', note: 'Un ladrón se tapa los oídos para no oír la campana, convencido de que nadie más la oye.' },
+  },
+  {
+    id: 'barn', chengyu: '亡羊补牢', pinyin: 'wáng yáng bǔ láo',
+    zh: { phrase: '亡羊补牢', cue: '快补羊圈！', say: '亡羊补牢', meaning: '出了问题马上补救，还不算晚。', note: '英语有个同样画面的说法 lock the barn door after the horse has bolted，意思却是“太晚了”。' },
+    en: { phrase: 'Mend the pen after losing a sheep', cue: 'Patch the gaps!', say: 'Better late than never', meaning: 'Fixing it late still beats not fixing it.', note: 'English has the same picture in “lock the barn door after the horse has bolted”, but it means too late. Chinese means not too late.' },
+    fr: { phrase: 'Réparer l’enclos après la perte d’un mouton', cue: 'Bouche les trous !', say: 'Mieux vaut tard que jamais', meaning: 'Réparer tard vaut mieux que ne rien faire.', note: 'Pour le chinois, réparer l’enclos après avoir perdu un mouton, ce n’est pas trop tard.' },
+    es: { phrase: 'Arreglar el corral tras perder una oveja', cue: '¡Tapa los huecos!', say: 'Más vale tarde que nunca', meaning: 'Arreglarlo tarde es mejor que no hacerlo.', note: 'Para el chino, arreglar el corral después de perder una oveja aún no es tarde.' },
+  },
+  {
+    id: 'frog', chengyu: '井底之蛙', pinyin: 'jǐng dǐ zhī wā',
+    zh: { phrase: '井底之蛙', cue: '跳出井口！', say: '井底之蛙', meaning: '见识短浅。', note: '出自《庄子》：井里的青蛙向东海的大鳖炫耀它的井，以为天只有井口那么大。' },
+    en: { phrase: 'The frog at the bottom of a well', cue: 'Hop out!', say: 'Can’t see past the end of your nose', meaning: 'Have a very narrow view of the world.', note: 'From Zhuangzi: a frog in a well boasts to a sea turtle, sure the sky is the size of the opening.' },
+    fr: { phrase: 'La grenouille au fond du puits', cue: 'Saute dehors !', say: 'Ne pas voir plus loin que le bout de son nez', meaning: 'Avoir une vision très étroite.', note: 'Chez Zhuangzi, une grenouille au fond d’un puits se vante auprès d’une tortue de mer, persuadée que le ciel est grand comme l’ouverture.' },
+    es: { phrase: 'La rana en el fondo del pozo', cue: '¡Salta fuera!', say: 'No ver más allá de sus narices', meaning: 'Tener una visión muy limitada.', note: 'En Zhuangzi, una rana en un pozo presume ante una tortuga de mar, convencida de que el cielo mide lo que la boca del pozo.' },
+  },
+  {
+    id: 'egg', chengyu: '鸡蛋里挑骨头', pinyin: 'jī dàn lǐ tiāo gǔ tou',
+    zh: { phrase: '鸡蛋里挑骨头', cue: '找出那根骨头！', say: '鸡蛋里挑骨头', meaning: '故意找毛病。', note: '西语的说法几乎一样：在鸡蛋里找头发。法语找的是小虫子。' },
+    en: { phrase: 'Pick a bone out of an egg', cue: 'Find the bone!', say: 'Nitpick', meaning: 'Hunt for tiny faults on purpose.', note: 'Spanish has almost the same picture: looking for hairs on an egg. English picks nits.' },
+    fr: { phrase: 'Chercher un os dans un œuf', cue: 'Trouve l’os !', say: 'Chercher la petite bête', meaning: 'Chercher le moindre défaut.', note: 'L’espagnol a presque la même image : chercher des poils sur un œuf.' },
+    es: { phrase: 'Buscar un hueso en un huevo', cue: '¡Encuentra el hueso!', say: 'Buscarle pelos al huevo', meaning: 'Buscar defectos donde no los hay.', note: 'El chino busca huesos en el huevo; el español, pelos. Casi la misma imagen.' },
+  },
+  {
+    id: 'crane', chengyu: '鹤立鸡群', pinyin: 'hè lì jī qún',
+    zh: { phrase: '鹤立鸡群', cue: '找出那只鹤！', say: '鹤立鸡群', meaning: '在一群人里特别出众。', note: '鹤会时不时伸长脖子，盯住就能认出来。' },
+    en: { phrase: 'A crane among chickens', cue: 'Spot the crane!', say: 'Stand out from the crowd', meaning: 'Be clearly better than those around you.', note: 'The crane hides well, but every so often it stretches its long neck.' },
+    fr: { phrase: 'Une grue parmi les poules', cue: 'Trouve la grue !', say: 'Sortir du lot', meaning: 'Se distinguer nettement des autres.', note: 'Le grand oiseau se cache bien, mais de temps en temps il tend son long cou.' },
+    es: { phrase: 'Una grulla entre gallinas', cue: '¡Encuentra la grulla!', say: 'Destacar entre la multitud', meaning: 'Sobresalir claramente entre los demás.', note: 'La grulla se esconde bien, pero de vez en cuando estira su largo cuello.' },
+  },
+  {
+    id: 'fire', chengyu: '火上浇油', pinyin: 'huǒ shàng jiāo yóu',
+    zh: { phrase: '火上浇油', cue: '让火烧旺！', say: '火上浇油', meaning: '让事情变得更糟。', note: '法语也是浇油，西语往火里添柴，英语说添燃料。' },
+    en: { phrase: 'Pour oil on the fire', cue: 'Make it roar!', say: 'Add fuel to the fire', meaning: 'Make a bad situation worse.', note: 'French pours oil like Chinese. Spanish throws on firewood.' },
+    fr: { phrase: 'Verser de l’huile sur le feu', cue: 'Attise le feu !', say: 'Jeter de l’huile sur le feu', meaning: 'Envenimer une situation.', note: 'Même image en chinois. L’espagnol, lui, y jette du bois.' },
+    es: { phrase: 'Echar aceite al fuego', cue: '¡Aviva el fuego!', say: 'Echar leña al fuego', meaning: 'Empeorar una situación.', note: 'El chino y el francés echan aceite en lugar de leña.' },
+  },
+  {
+    id: 'beans', chengyu: '守口如瓶', pinyin: 'shǒu kǒu rú píng',
+    zh: { phrase: '守口如瓶', cue: '扶稳瓶子！', say: '守口如瓶', meaning: '严守秘密。', note: '嘴像封好的瓶口。英语说别把豆子洒出来，法语说别把引线卖了。' },
+    en: { phrase: 'Guard your mouth like a sealed jar', cue: 'Keep it upright!', say: 'Don’t spill the beans', meaning: 'Keep a secret.', note: 'Close to English: keep the jar sealed and no beans spill.' },
+    fr: { phrase: 'Garder la bouche close comme un pot', cue: 'Garde-le droit !', say: 'Ne pas vendre la mèche', meaning: 'Garder un secret.', note: 'En anglais, on ne renverse pas les haricots. En chinois, la bouche reste fermée comme un pot.' },
+    es: { phrase: 'Cerrar la boca como un tarro', cue: '¡Mantenlo derecho!', say: 'No irse de la lengua', meaning: 'Guardar un secreto.', note: 'En inglés no se derraman los frijoles. En chino, la boca se cierra como un tarro.' },
+  },
+  {
+    id: 'thinice', chengyu: '如履薄冰', pinyin: 'rú lǚ bó bīng',
+    zh: { phrase: '如履薄冰', cue: '只踩结实的冰！', say: '如履薄冰', meaning: '非常小心谨慎。', note: '出自《诗经》。英语的 on thin ice 画面一样，意思却是“处境危险”。' },
+    en: { phrase: 'Walk on thin ice', cue: 'Solid ice only!', say: 'Walk on eggshells', meaning: 'Act with great care.', note: 'English “on thin ice” has the same picture but means you are in danger. The Chinese line, from the Book of Songs, means taking great care.' },
+    fr: { phrase: 'Marcher sur une glace fine', cue: 'Glace solide seulement !', say: 'Marcher sur des œufs', meaning: 'Agir avec une extrême prudence.', note: 'Cette image vient du Classique des vers. Le français et l’espagnol marchent sur des œufs.' },
+    es: { phrase: 'Pisar hielo fino', cue: '¡Solo hielo firme!', say: 'Andar pisando huevos', meaning: 'Actuar con muchísimo cuidado.', note: 'La imagen viene del Libro de los Cantares. El español y el francés caminan sobre huevos.' },
+  },
+  {
+    id: 'sleepsnake', chengyu: '打草惊蛇', pinyin: 'dǎ cǎo jīng shé',
+    zh: { phrase: '打草惊蛇', cue: '慢慢走，别吵醒蛇！', say: '打草惊蛇', meaning: '行动不小心，惊动了对方。', note: '西语说“把野兔惊起来”，法语说“让人起了疑心”。' },
+    en: { phrase: 'Beat the grass, startle the snake', cue: 'Sneak slowly!', say: 'Tip your hand', meaning: 'Alert your target before you are ready.', note: 'Spanish startles a hare instead: levantar la liebre.' },
+    fr: { phrase: 'Battre l’herbe, effrayer le serpent', cue: 'Avance doucement !', say: 'Mettre la puce à l’oreille', meaning: 'Éveiller les soupçons trop tôt.', note: 'L’espagnol fait lever un lièvre au lieu d’un serpent.' },
+    es: { phrase: 'Golpear la hierba y espantar a la serpiente', cue: '¡Avanza despacio!', say: 'Levantar la liebre', meaning: 'Alertar a alguien antes de tiempo.', note: 'El chino espanta a una serpiente; el español, a una liebre.' },
+  },
+  {
+    id: 'gold', chengyu: '沙里淘金', pinyin: 'shā lǐ táo jīn',
+    zh: { phrase: '沙里淘金', cue: '金子往下，沙子往上！', say: '沙里淘金', meaning: '从大量东西里挑出精华。', note: '英语和西语把麦粒和糠分开，法语把好麦子和杂草分开。' },
+    en: { phrase: 'Pan for gold in the sand', cue: 'Gold down, sand up!', say: 'Separate the wheat from the chaff', meaning: 'Keep what is valuable, drop the rest.', note: 'French separates good grain from weeds instead of husks.' },
+    fr: { phrase: 'Chercher de l’or dans le sable', cue: 'L’or en bas, le sable en haut !', say: 'Séparer le bon grain de l’ivraie', meaning: 'Distinguer ce qui a de la valeur.', note: 'L’anglais et l’espagnol séparent le grain de la paille.' },
+    es: { phrase: 'Sacar oro de la arena', cue: '¡Oro abajo, arena arriba!', say: 'Separar el grano de la paja', meaning: 'Quedarse con lo valioso.', note: 'El francés separa el buen grano de la cizaña.' },
+  },
+  {
+    id: 'cow', chengyu: '对牛弹琴', pinyin: 'duì niú tán qín',
+    zh: { phrase: '对牛弹琴', cue: '照着弹一遍！', say: '对牛弹琴', meaning: '对不懂的人讲道理，白费力气。', note: '英语把珍珠丢给猪，法语给猪吃果酱，西语的 margaritas 原本也是珍珠的意思。' },
+    en: { phrase: 'Play the lute to a cow', cue: 'Play it back!', say: 'Cast pearls before swine', meaning: 'Offer something fine to those who can’t value it.', note: 'French feeds jam to pigs. Spanish throws margaritas, which once meant pearls too.' },
+    fr: { phrase: 'Jouer du luth à une vache', cue: 'Rejoue l’air !', say: 'Donner de la confiture aux cochons', meaning: 'Offrir quelque chose de précieux à qui ne l’apprécie pas.', note: 'L’anglais jette des perles aux pourceaux. En espagnol, margaritas voulait aussi dire perles.' },
+    es: { phrase: 'Tocar el laúd para una vaca', cue: '¡Repite la melodía!', say: 'Echar margaritas a los cerdos', meaning: 'Ofrecer algo valioso a quien no lo aprecia.', note: 'Aquí margaritas significaba perlas, como en el latín margarita.' },
+  },
+  {
+    id: 'dragon', chengyu: '画龙点睛', pinyin: 'huà lóng diǎn jīng',
+    zh: { phrase: '画龙点睛', cue: '点上龙的眼睛！', say: '画龙点睛', meaning: '关键的一笔让整体活起来。', note: '传说张僧繇画龙不点眼睛，一点上，龙就破壁飞走了。' },
+    en: { phrase: 'Dot the dragon’s eye', cue: 'Dot the eye!', say: 'The finishing touch', meaning: 'The key detail that brings a work to life.', note: 'Legend says the painter Zhang Sengyou left his dragons without eyes. When he dotted one in, it flew off the wall.' },
+    fr: { phrase: 'Peindre l’œil du dragon', cue: 'Ajoute l’œil !', say: 'La touche finale', meaning: 'Le détail clé qui donne vie à l’œuvre.', note: 'Selon la légende, le peintre Zhang Sengyou laissait ses dragons sans yeux. Dès qu’il en peignit un, le dragon s’envola du mur.' },
+    es: { phrase: 'Pintarle el ojo al dragón', cue: '¡Ponle el ojo!', say: 'El toque final', meaning: 'El detalle clave que da vida a la obra.', note: 'Cuenta la leyenda que el pintor Zhang Sengyou dejaba sus dragones sin ojos. Al pintarle uno, el dragón salió volando del muro.' },
+  },
+  {
+    id: 'sprout', chengyu: '拔苗助长', pinyin: 'bá miáo zhù zhǎng',
+    zh: { phrase: '拔苗助长', cue: '浇水，别拔！', say: '拔苗助长', meaning: '急于求成，反而坏事。', note: '出自《孟子》：宋国人嫌禾苗长得慢，一棵棵往上拔，第二天苗全枯了。' },
+    en: { phrase: 'Pull the sprouts to help them grow', cue: 'Water, don’t pull!', say: 'Haste makes waste', meaning: 'Rushing a thing ruins it.', note: 'From Mencius: a farmer thought his rice grew too slowly, pulled every sprout up a little, and by morning they had all withered.' },
+    fr: { phrase: 'Tirer sur les pousses pour qu’elles grandissent', cue: 'Arrose, ne tire pas !', say: 'L’herbe ne pousse pas plus vite quand on tire dessus', meaning: 'Vouloir aller trop vite gâche tout.', note: 'Chez Mencius, un paysan trouve que son riz pousse trop lentement, tire chaque pousse vers le haut, et le lendemain tout est fané.' },
+    es: { phrase: 'Tirar de los brotes para que crezcan', cue: '¡Riega, no tires!', say: 'No por mucho madrugar amanece más temprano', meaning: 'Apresurar las cosas las estropea.', note: 'En Mencio, un campesino cree que su arroz crece despacio, tira de cada brote y a la mañana siguiente todos se han secado.' },
+  },
+  {
+    id: 'pierce', chengyu: '一针见血', pinyin: 'yì zhēn jiàn xiě',
+    zh: { phrase: '一针见血', cue: '一针扎中红点！', say: '一针见血', meaning: '说话直截了当，切中要害。', note: '英语说钉子正中钉头，西语说正中钉子。' },
+    en: { phrase: 'One prick of the needle', cue: 'Hit the dot!', say: 'Hit the nail on the head', meaning: 'Say exactly what matters.', note: 'English and Spanish hit a nail. Chinese makes one precise jab.' },
+    fr: { phrase: 'Une seule piqûre d’aiguille', cue: 'Vise le point !', say: 'Mettre le doigt dessus', meaning: 'Dire exactement ce qui compte.', note: 'L’anglais et l’espagnol frappent un clou. Le chinois donne un seul coup d’aiguille.' },
+    es: { phrase: 'Un solo pinchazo de aguja', cue: '¡Dale al punto!', say: 'Dar en el clavo', meaning: 'Decir justo lo que importa.', note: 'El español y el inglés le dan a un clavo. El chino da un solo pinchazo preciso.' },
+  },
+  {
+    id: 'horse', chengyu: '走马观花', pinyin: 'zǒu mǎ guān huā',
+    zh: { phrase: '走马观花', cue: '点那朵红花！', say: '走马观花', meaning: '粗略地看一看，不深入。', note: '唐代孟郊写“春风得意马蹄疾，一日看尽长安花”，后来变成看得不仔细的意思。' },
+    en: { phrase: 'View flowers from a galloping horse', cue: 'Tap the red one!', say: 'Skim the surface', meaning: 'Look at something only quickly.', note: 'It began as the Tang poet Meng Jiao’s happy ride through Chang’an’s flowers, then came to mean a hasty look.' },
+    fr: { phrase: 'Regarder les fleurs au galop', cue: 'Touche la rouge !', say: 'Survoler le sujet', meaning: 'Regarder quelque chose très vite.', note: 'À l’origine, le poète Meng Jiao célèbre une chevauchée à travers les fleurs de Chang’an. Le sens est ensuite devenu un coup d’œil rapide.' },
+    es: { phrase: 'Ver las flores a galope', cue: '¡Toca la roja!', say: 'Ver por encima', meaning: 'Mirar algo solo de pasada.', note: 'Nació de un poema de Meng Jiao sobre un paseo a caballo entre las flores de Chang’an, y acabó significando mirar con prisas.' },
+  },
+  {
+    id: 'muddyfish', chengyu: '浑水摸鱼', pinyin: 'hún shuǐ mō yú',
+    zh: { phrase: '浑水摸鱼', cue: '摸三条鱼！', say: '浑水摸鱼', meaning: '趁乱捞好处。', note: '英语和法语几乎一模一样：在浑水里钓鱼。' },
+    en: { phrase: 'Grope for fish in muddy water', cue: 'Catch 3 fish!', say: 'Fish in troubled waters', meaning: 'Profit from a confused situation.', note: 'Almost the same picture in English and French.' },
+    fr: { phrase: 'Attraper des poissons dans l’eau boueuse', cue: 'Attrape 3 poissons !', say: 'Pêcher en eau trouble', meaning: 'Profiter d’une situation confuse.', note: 'Presque la même image en chinois et en anglais.' },
+    es: { phrase: 'Atrapar peces en agua turbia', cue: '¡Atrapa 3 peces!', say: 'A río revuelto, ganancia de pescadores', meaning: 'Sacar provecho de la confusión.', note: 'El chino, el inglés y el francés pescan en aguas turbias.' },
+  },
+  {
+    id: 'fishwater', chengyu: '如鱼得水', pinyin: 'rú yú dé shuǐ',
+    zh: { phrase: '如鱼得水', cue: '把鱼拖回水里！', say: '如鱼得水', meaning: '找到了最适合自己的环境。', note: '刘备说自己得到诸葛亮，就像鱼得到了水。法语、西语用的是同一个画面。' },
+    en: { phrase: 'Like a fish that finds water', cue: 'Drag it home!', say: 'In your element', meaning: 'Exactly where you belong.', note: 'Liu Bei said that having Zhuge Liang was like a fish finding water. French and Spanish use the same fish.' },
+    fr: { phrase: 'Comme un poisson qui retrouve l’eau', cue: 'Ramène-le dans l’eau !', say: 'Comme un poisson dans l’eau', meaning: 'Parfaitement à l’aise.', note: 'Liu Bei disait qu’avoir Zhuge Liang à ses côtés, c’était comme un poisson qui trouve l’eau.' },
+    es: { phrase: 'Como un pez que encuentra el agua', cue: '¡Llévalo al agua!', say: 'Como pez en el agua', meaning: 'Totalmente a gusto.', note: 'Liu Bei decía que tener a Zhuge Liang era como un pez que encuentra el agua.' },
+  },
+  {
+    id: 'pie', chengyu: '画饼充饥', pinyin: 'huà bǐng chōng jī',
+    zh: { phrase: '画饼充饥', cue: '画一个圆圆的饼！', say: '画饼充饥', meaning: '用空想安慰自己。', note: '英语正好也说“天上的饼”。法语和西语说空中楼阁。' },
+    en: { phrase: 'Draw a cake to stop your hunger', cue: 'Draw a round pie!', say: 'Pie in the sky', meaning: 'A comfort that will never come true.', note: 'English landed on a pie as well. French and Spanish build castles instead.' },
+    fr: { phrase: 'Dessiner une galette pour calmer sa faim', cue: 'Dessine une galette ronde !', say: 'Bâtir des châteaux en Espagne', meaning: 'Se consoler avec des rêves impossibles.', note: 'L’anglais parle aussi d’une tarte dans le ciel.' },
+    es: { phrase: 'Dibujar un pastel para matar el hambre', cue: '¡Dibuja un pastel redondo!', say: 'Hacer castillos en el aire', meaning: 'Consolarse con sueños imposibles.', note: 'El inglés también habla de un pastel en el cielo.' },
+  },
+];
+
+export const IDIOM_BY_ID: Record<string, Idiom> = Object.fromEntries(IDIOMS.map((i) => [i.id, i]));
