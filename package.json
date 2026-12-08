@@ -9,7 +9,8 @@
     "tokens": "node scripts/gen-tokens.mjs",
     "build:mini": "node scripts/build-mini.mjs",
     "smoke:mini": "node scripts/build-mini.mjs && node scripts/smoke-mini.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name idioms-literally --branch main"
   },
   "license": "ISC",
   "type": "module",
