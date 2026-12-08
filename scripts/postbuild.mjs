@@ -54,7 +54,7 @@ function page(l) {
   const s = SEO[l];
   const url = `${SITE}/${l}/`;
   const alt = LOCS.map((k) => `<link rel="alternate" hreflang="${SEO[k].lang}" href="${SITE}/${k}/" />`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${SITE}/en/" />`;
-  const ld = { '@context': 'https://schema.org', '@type': 'VideoGame', name: s.h1, alternateName: LOCS.filter((k) => k !== l).map((k) => SEO[k].h1), description: s.desc, url, inLanguage: s.lang, genre: ['Party', 'Puzzle', 'Educational'], gamePlatform: ['Web browser', 'WeChat Mini Game', 'Douyin Mini Game'], applicationCategory: 'Game', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, codeRepository: REPO, image: `${SITE}/og-${l === 'zh' ? 'zh' : 'en'}.png` };
+  const ld = { '@context': 'https://schema.org', '@type': 'VideoGame', name: s.h1, alternateName: LOCS.filter((k) => k !== l).map((k) => SEO[k].h1), description: s.desc, url, inLanguage: s.lang, genre: ['Party', 'Puzzle', 'Educational'], gamePlatform: ['Web browser', 'WeChat Mini Game', 'Douyin Mini Game'], applicationCategory: 'Game', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, codeRepository: REPO, image: `${SITE}/og-${l}.png` };
   const head = [
     `<title>${esc(s.title)}</title>`,
     `<meta name="description" content="${esc(s.desc)}" />`,
@@ -65,7 +65,7 @@ function page(l) {
     `<meta property="og:description" content="${esc(s.desc)}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:locale" content="${s.og}" />`,
-    `<meta property="og:image" content="${SITE}/og-${l === 'zh' ? 'zh' : 'en'}.png" />`,
+    `<meta property="og:image" content="${SITE}/og-${l}.png" />`,
     `<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="theme-color" content="#ffffff" />`,
