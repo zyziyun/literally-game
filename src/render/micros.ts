@@ -28,6 +28,14 @@ import { POND, type FishWaterState } from '../core/micros/fishwater';
 import { PIE_C, type PieState } from '../core/micros/pie';
 import { KEYS, KEY, SHOW_STEP, type CowState } from '../core/micros/cow';
 import type { DragonState } from '../core/micros/dragon';
+import type { MountainState } from '../core/micros/mountain';
+import { WATER_Y, BOAT_Y, type BoatMarkState } from '../core/micros/boatmark';
+import type { YuState } from '../core/micros/yu';
+import { FOX_Y, zone, type FoxState } from '../core/micros/fox';
+import type { PotsState } from '../core/micros/pots';
+import { CELL, EL_W, type ElephantState } from '../core/micros/elephant';
+import { COAL_HOME, type CharcoalState } from '../core/micros/charcoal';
+import { locked, type SnipeState } from '../core/micros/snipe';
 
 type Draw = (ctx: Ctx, th: Theme, s: any, loc: Locale) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -568,4 +576,183 @@ const pie: Draw = (ctx, th, s: PieState) => {
   if (s.verdict === 'wobbly' || s.verdict === 'open') { ctx.font = '700 64px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = th.bad; ctx.fillText('?', 360, 560); ctx.textAlign = 'left'; }
 };
 
-export const MICRO_ART: Record<string, Draw> = { needle, twobirds, drip, rain, snakelegs, stump, bell, barn, frog, egg, crane, fire, beans, thinice, sleepsnake, gold, cow, dragon, sprout, pierce, horse, muddyfish, fishwater, pie };
+
+// ---------- batch 2 ----------
+
+const mountain: Draw = (ctx, th, s: MountainState) => {
+  sky(ctx, th, 720);
+  const left = 1 - s.dug / s.need;
+  const sx = Math.sin(s.t * 60) * 6 * s.shake;
+  // The mountain shrinks with every basket.
+  const peak = 720 - 520 * Math.max(0.08, left);
+  blob(ctx, th, () => { ctx.beginPath(); ctx.moveTo(60 + sx, 720); ctx.lineTo(300 + sx, peak); ctx.lineTo(520 + sx, 720); ctx.closePath(); }, th.wood);
+  blob(ctx, th, () => { ctx.beginPath(); ctx.moveTo(240 + sx, peak + 90); ctx.lineTo(300 + sx, peak); ctx.lineTo(360 + sx, peak + 90); ctx.closePath(); }, th.white, 0.6);
+  person(ctx, th, 590, 760, 0.9);
+  // Shovel swings on each tap.
+  const a = -0.6 + s.shake * 1.1;
+  line(ctx, th, [560, 680, 560 - Math.cos(a) * 120, 680 - Math.sin(a) * 120], 10, th.woodDark);
+  blob(ctx, th, () => ellipse(ctx, 560 - Math.cos(a) * 130, 680 - Math.sin(a) * 130, 26, 18, a), th.fur);
+  // Basket of rocks.
+  blob(ctx, th, () => rr(ctx, 600, 780, 90, 60, 14), th.hay);
+  for (let i = 0; i < Math.min(6, s.dug); i++) blob(ctx, th, () => circle(ctx, 616 + (i % 3) * 28, 780 - Math.floor(i / 3) * 18, 14), th.fur, 0.5);
+  // Progress pips.
+  for (let i = 0; i < s.need; i++) { ctx.fillStyle = i < s.dug ? th.ok : th.panel; circle(ctx, 360 - (s.need - 1) * 14 + i * 28, 70, 10); ctx.fill(); }
+};
+
+const boatmark: Draw = (ctx, th, s: BoatMarkState) => {
+  ctx.fillStyle = th.sky; ctx.fillRect(0, 0, STAGE_W, WATER_Y);
+  ctx.fillStyle = th.water; ctx.fillRect(0, WATER_Y, STAGE_W, STAGE_H - WATER_Y);
+  for (let i = 0; i < 6; i++) { ctx.strokeStyle = th.white; ctx.globalAlpha = 0.35; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc((i * 140 + s.t * 30) % 800 - 40, WATER_Y + 120 + (i % 3) * 140, 40, 0.2, Math.PI - 0.2); ctx.stroke(); ctx.globalAlpha = 1; }
+  // The sword sinks where it fell, with rings that fade.
+  const sinkP = Math.min(1, s.t / s.sinkT);
+  if (sinkP < 1) {
+    const y = BOAT_Y + sinkP * 260;
+    line(ctx, th, [s.swordX, y - 60, s.swordX, y + 60], 8, th.fur);
+    line(ctx, th, [s.swordX - 22, y - 40, s.swordX + 22, y - 40], 8, th.warn);
+  }
+  const ringA = Math.max(0, 1 - Math.max(0, s.t - s.sinkT) / 1.2);
+  if (ringA > 0) { ctx.globalAlpha = ringA; ctx.strokeStyle = th.white; ctx.lineWidth = 5; for (let r = 0; r < 3; r++) { ellipse(ctx, s.swordX, WATER_Y + 40, 30 + r * 26 + (1 - ringA) * 30, 10 + r * 8); ctx.stroke(); } ctx.globalAlpha = 1; }
+  // Boat with the scratched mark on its side.
+  const bx = s.boatX;
+  blob(ctx, th, () => { ctx.beginPath(); ctx.moveTo(bx - 140, BOAT_Y - 30); ctx.lineTo(bx + 140, BOAT_Y - 30); ctx.lineTo(bx + 100, BOAT_Y + 30); ctx.lineTo(bx - 100, BOAT_Y + 30); ctx.closePath(); }, th.wood);
+  line(ctx, th, [bx + s.markOffset - 14, BOAT_Y - 18, bx + s.markOffset + 14, BOAT_Y + 14], 6, th.bad);
+  line(ctx, th, [bx + s.markOffset + 14, BOAT_Y - 18, bx + s.markOffset - 14, BOAT_Y + 14], 6, th.bad);
+  person(ctx, th, bx - 50, BOAT_Y - 30, 0.8);
+  if (s.picked !== null) { ctx.strokeStyle = th.line; ctx.lineWidth = 5; circle(ctx, s.picked, WATER_Y + 160, 40); ctx.stroke(); }
+};
+
+const yu: Draw = (ctx, th, s: YuState) => {
+  ctx.fillStyle = th.panelAlt; ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+  ctx.fillStyle = th.wood; ctx.fillRect(0, 720, STAGE_W, 180);
+  // Conductor: baton up means play.
+  person(ctx, th, 360, 330, 0.9);
+  const up = s.band;
+  line(ctx, th, [390, 260, up ? 460 : 470, up ? 150 : 300], 8, th.line);
+  blob(ctx, th, () => circle(ctx, up ? 460 : 470, up ? 150 : 300, 10), th.warn, 0.6);
+  // Three players with 竽 pipes; the middle one is you.
+  [160, 360, 560].forEach((x, i) => {
+    const me = i === 1;
+    person(ctx, th, x, 760, 0.9);
+    const blowing = me ? s.holding : s.band;
+    for (let k = 0; k < 5; k++) line(ctx, th, [x + 30 + k * 10, 660, x + 30 + k * 10, 560 - k * 8], 8, th.hay);
+    blob(ctx, th, () => ellipse(ctx, x + 50, 670, 34, 20), th.woodDark, 0.6);
+    if (blowing) blob(ctx, th, () => circle(ctx, x + 22, 655, 14), th.pink, 0.5);
+    if (me) { ctx.fillStyle = th.brand; ctx.font = '900 34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('▼', x, 590); }
+    if (blowing && !me) for (let n = 0; n < 2; n++) { ctx.fillStyle = th.line; ctx.font = '700 40px sans-serif'; ctx.fillText('♪', x + 70 + n * 30, 520 - ((s.t * 120 + n * 40 + i * 30) % 80)); }
+  });
+};
+
+const fox: Draw = (ctx, th, s: FoxState) => {
+  sky(ctx, th, FOX_Y + 60);
+  // Small animals flee when the fox leads the tiger.
+  const z = zone(s);
+  ctx.globalAlpha = 0.18; blob(ctx, th, () => ellipse(ctx, z.x, z.y + 30, 85, 30), th.ok, 0.5); ctx.globalAlpha = 1;
+  // Tiger.
+  const d = s.face >= 0 ? 1 : -1;
+  blob(ctx, th, () => ellipse(ctx, s.tx, FOX_Y, 110, 56), th.fire);
+  for (let k = -2; k <= 2; k++) line(ctx, th, [s.tx + k * 34, FOX_Y - 50, s.tx + k * 34 + 8, FOX_Y - 10], 8, th.line);
+  blob(ctx, th, () => circle(ctx, s.tx + d * 100, FOX_Y - 30, 48), th.fire);
+  eye(ctx, th, s.tx + d * 118, FOX_Y - 42, 7);
+  line(ctx, th, [s.tx - d * 110, FOX_Y - 10, s.tx - d * 160, FOX_Y - 70], 12, th.fire);
+  for (const lx of [-70, -30, 30, 70]) line(ctx, th, [s.tx + lx, FOX_Y + 40, s.tx + lx, FOX_Y + 80], 16, th.fire);
+  // Fox, small and proud, nose in the air.
+  const fd = s.fox.x >= s.tx ? 1 : -1;
+  blob(ctx, th, () => ellipse(ctx, s.fox.x, s.fox.y + 10, 46, 26), th.hay);
+  blob(ctx, th, () => { ctx.beginPath(); ctx.moveTo(s.fox.x + fd * 30, s.fox.y - 30); ctx.lineTo(s.fox.x + fd * 80, s.fox.y - 34); ctx.lineTo(s.fox.x + fd * 34, s.fox.y + 4); ctx.closePath(); }, th.hay);
+  blob(ctx, th, () => { ctx.beginPath(); ctx.moveTo(s.fox.x + fd * 22, s.fox.y - 30); ctx.lineTo(s.fox.x + fd * 30, s.fox.y - 66); ctx.lineTo(s.fox.x + fd * 44, s.fox.y - 34); ctx.closePath(); }, th.hay, 0.6);
+  blob(ctx, th, () => ellipse(ctx, s.fox.x - fd * 56, s.fox.y, 30, 14, -fd * 0.5), th.white, 0.6);
+  eye(ctx, th, s.fox.x + fd * 46, s.fox.y - 26, 5);
+  if (s.outT > 0) { ctx.fillStyle = th.bad; ctx.font = '900 54px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!', s.fox.x, s.fox.y - 90); }
+};
+
+const pots: Draw = (ctx, th, s: PotsState) => {
+  sky(ctx, th, 640);
+  ctx.fillStyle = th.water; ctx.fillRect(0, 640, STAGE_W, STAGE_H - 640);
+  for (const p of s.pots) {
+    const b = p.broken;
+    ctx.save(); ctx.translate(p.x, p.y + (p.boat ? b * 60 : 0)); ctx.rotate(p.boat ? b * 0.5 : 0); ctx.globalAlpha = p.boat ? 1 - b * 0.6 : 1;
+    if (p.boat) {
+      blob(ctx, th, () => { ctx.beginPath(); ctx.moveTo(-90, -24); ctx.lineTo(90, -24); ctx.lineTo(62, 24); ctx.lineTo(-62, 24); ctx.closePath(); }, th.wood);
+    } else if (b === 0) {
+      blob(ctx, th, () => { ctx.beginPath(); ctx.ellipse(0, 10, 54, 46, 0, 0, Math.PI * 2); }, th.woodDark);
+      blob(ctx, th, () => ellipse(ctx, 0, -30, 40, 12), th.wood, 0.6);
+    } else {
+      for (let k = 0; k < 4; k++) { const a = k * 1.6; blob(ctx, th, () => { ctx.beginPath(); ctx.moveTo(Math.cos(a) * b * 60, Math.sin(a) * b * 40); ctx.lineTo(Math.cos(a) * b * 60 + 26, Math.sin(a) * b * 40 + 10); ctx.lineTo(Math.cos(a) * b * 60 + 6, Math.sin(a) * b * 40 + 30); ctx.closePath(); }, th.woodDark, 0.5); }
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+};
+
+const elephant: Draw = (ctx, th, s: ElephantState) => {
+  ctx.fillStyle = th.dark; ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+  // A faint silhouette so the search is fair; felt cells light up. One path per layer so overlaps don't stack.
+  const layer = (felt: boolean) => {
+    ctx.beginPath();
+    for (let i = 0; i < s.cells.length; i++) {
+      if (!s.cells[i] || (felt && !s.felt[i])) continue;
+      const x = s.x0 + (i % EL_W) * CELL + CELL / 2, y = s.y0 + Math.floor(i / EL_W) * CELL + CELL / 2;
+      ctx.moveTo(x + CELL * 0.78, y); ctx.arc(x, y, CELL * 0.78, 0, Math.PI * 2);
+    }
+  };
+  layer(false); ctx.fillStyle = th.white; ctx.globalAlpha = 0.09; ctx.fill('nonzero');
+  ctx.globalAlpha = 1; layer(true); ctx.fillStyle = th.fur; ctx.fill('nonzero');
+  ctx.globalAlpha = 1;
+  // Trunk and eye appear once the head is felt.
+  const headFelt = s.felt[EL_W * 2 + 10];
+  if (headFelt) {
+    line(ctx, th, [s.x0 + 11.6 * CELL, s.y0 + 3.5 * CELL, s.x0 + 12.2 * CELL, s.y0 + 6 * CELL, s.x0 + 11.6 * CELL, s.y0 + 7.4 * CELL], 22, th.fur);
+    eye(ctx, th, s.x0 + 10.6 * CELL, s.y0 + 2 * CELL, 7);
+  }
+  if (s.hand) {
+    const g = ctx.createRadialGradient(s.hand.x, s.hand.y, 10, s.hand.x, s.hand.y, 90);
+    g.addColorStop(0, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(s.hand.x - 90, s.hand.y - 90, 180, 180);
+    blob(ctx, th, () => ellipse(ctx, s.hand!.x, s.hand!.y, 26, 34), th.hayLight, 0.6);
+  }
+  const total = s.cells.filter(Boolean).length, felt = s.felt.filter(Boolean).length;
+  ctx.fillStyle = th.panel; rr(ctx, 160, 60, 400, 22, 11); ctx.fill();
+  ctx.fillStyle = th.ok; rr(ctx, 160, 60, 400 * Math.min(1, felt / total / s.need), 22, 11); ctx.fill();
+};
+
+const charcoal: Draw = (ctx, th, s: CharcoalState) => {
+  ctx.fillStyle = th.sky; ctx.fillRect(0, 0, STAGE_W, STAGE_H);
+  ctx.fillStyle = th.white; ctx.fillRect(0, 520, STAGE_W, STAGE_H - 520);
+  for (const f of s.flakes) { ctx.fillStyle = th.white; circle(ctx, f.x, f.y, 6); ctx.fill(); }
+  // Shivering person.
+  const shiver = Math.sin(s.t * 50) * 4;
+  person(ctx, th, s.who.x + shiver, s.who.y + 120, 0.9);
+  blob(ctx, th, () => rr(ctx, s.who.x - 40 + shiver, s.who.y + 50, 80, 14, 7), th.bad, 0.5);
+  ctx.fillStyle = th.inkSoft; ctx.font = '700 32px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('❄', s.who.x + 60, s.who.y - 10);
+  // Basket of glowing charcoal.
+  const c = s.coal;
+  blob(ctx, th, () => rr(ctx, c.x - 54, c.y - 20, 108, 56, 14), th.woodDark);
+  for (let k = 0; k < 4; k++) blob(ctx, th, () => circle(ctx, c.x - 30 + k * 20, c.y - 22 + (k % 2) * 6, 14), k % 2 ? th.fire : th.dark, 0.5);
+  if (!s.held) { ctx.globalAlpha = 0.5 + Math.sin(s.t * 8) * 0.3; ctx.strokeStyle = th.brand; ctx.lineWidth = 5; circle(ctx, COAL_HOME.x, COAL_HOME.y, 80); ctx.stroke(); ctx.globalAlpha = 1; }
+};
+
+const snipe: Draw = (ctx, th, s: SnipeState) => {
+  sky(ctx, th, 520);
+  ctx.fillStyle = th.hayLight; ctx.fillRect(0, 520, STAGE_W, STAGE_H - 520);
+  const L = locked(s);
+  const a = s.at;
+  // Clam.
+  const open = L ? 0.15 : 0.5 + Math.sin(s.t * 3) * 0.2;
+  blob(ctx, th, () => { ctx.beginPath(); ctx.ellipse(a.x + 70, a.y + 20, 60, 30, 0, 0, Math.PI); }, th.fur);
+  blob(ctx, th, () => { ctx.beginPath(); ctx.ellipse(a.x + 70, a.y + 20, 60, 30, -open, Math.PI, Math.PI * 2); }, th.fur);
+  // Snipe: walks in, then its beak is caught.
+  const sx = L ? a.x - 60 : a.x - 60 - Math.max(0, s.lockStart - s.t) * 120;
+  const tug = L ? Math.sin(s.t * 30) * 8 : 0;
+  blob(ctx, th, () => ellipse(ctx, sx + tug, a.y - 30, 48, 30), th.wood);
+  blob(ctx, th, () => circle(ctx, sx + 40 + tug, a.y - 60, 22), th.wood);
+  line(ctx, th, [sx + 58 + tug, a.y - 58, a.x + 40, a.y + 10], 6, th.warn);
+  for (const lx of [-14, 14]) line(ctx, th, [sx + lx + tug, a.y, sx + lx + tug, a.y + 50], 5, th.woodDark);
+  eye(ctx, th, sx + 46 + tug, a.y - 66, 4);
+  if (L) { ctx.fillStyle = th.bad; ctx.font = '900 46px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('!!', a.x, a.y - 120); }
+  // Fisherman waiting with a net at the edge.
+  person(ctx, th, 620, 480, 0.8);
+  line(ctx, th, [600, 420, 520, 330], 8, th.woodDark);
+  ctx.strokeStyle = th.line; ctx.lineWidth = 3; circle(ctx, 505, 310, 34); ctx.stroke();
+  if (s.scared) { ctx.fillStyle = th.inkSoft; ctx.font = '700 40px sans-serif'; ctx.fillText('~ ~', a.x, a.y - 120); }
+};
+
+export const MICRO_ART: Record<string, Draw> = { needle, twobirds, drip, rain, snakelegs, stump, bell, barn, frog, egg, crane, fire, beans, thinice, sleepsnake, gold, cow, dragon, sprout, pierce, horse, muddyfish, fishwater, pie, mountain, boatmark, yu, fox, pots, elephant, charcoal, snipe };

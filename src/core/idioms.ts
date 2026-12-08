@@ -175,6 +175,62 @@ export const IDIOMS: Idiom[] = [
     fr: { phrase: 'Dessiner une galette pour calmer sa faim', cue: 'Dessine une galette ronde !', say: 'Bâtir des châteaux en Espagne', meaning: 'Se consoler avec des rêves impossibles.', note: 'L’anglais, lui, parle d’une tarte dans le ciel, comme la galette chinoise.' },
     es: { phrase: 'Dibujar un pastel para matar el hambre', cue: '¡Dibuja un pastel redondo!', say: 'Hacer castillos en el aire', meaning: 'Consolarse con sueños imposibles.', note: 'Como el chino, el inglés habla de un pastel: un pastel en el cielo.' },
   },
+  {
+    id: 'mountain', chengyu: '愚公移山', pinyin: 'yú gōng yí shān',
+    zh: { phrase: '愚公移山', cue: '一直挖！', say: '愚公移山', meaning: '只要坚持不懈，再难的事也能做成。', note: '出自《列子》：九十岁的愚公嫌两座大山挡路，带着子孙一筐一筐地挖，说子子孙孙挖下去总能挖平。' },
+    en: { phrase: 'The old man moves the mountain', cue: 'Keep digging!', say: 'Where there’s a will, there’s a way', meaning: 'Keep at it and even huge tasks get done.', note: 'From the Liezi: a ninety year old man starts digging away two mountains that block his way, one basket at a time. His children and grandchildren will carry on after him.' },
+    fr: { phrase: 'Le vieil homme déplace la montagne', cue: 'Creuse sans t’arrêter !', say: 'Vouloir, c’est pouvoir', meaning: 'Avec de la persévérance, on vient à bout de tout.', note: 'Dans le Liezi, un vieillard de quatre-vingt-dix ans se met à creuser les deux montagnes qui lui barrent la route, panier après panier. Ses enfants et petits-enfants continueront après lui.' },
+    es: { phrase: 'El anciano mueve la montaña', cue: '¡Sigue cavando!', say: 'Querer es poder', meaning: 'Con constancia se consigue hasta lo más difícil.', note: 'En el Liezi, un anciano de noventa años empieza a quitar, cesta a cesta, las dos montañas que le cierran el paso. Sus hijos y nietos seguirán después.' },
+  },
+  {
+    id: 'boatmark', chengyu: '刻舟求剑', pinyin: 'kè zhōu qiú jiàn',
+    zh: { phrase: '刻舟求剑', cue: '剑掉在哪儿了？', say: '刻舟求剑', meaning: '情况变了还死守老办法。', note: '出自《吕氏春秋》：楚人的剑掉进江里，他在船边刻个记号，等船停了才从记号处下水找剑。' },
+    en: { phrase: 'Mark the boat to find the sword', cue: 'Where did the sword sink?', say: 'You can’t step in the same river twice', meaning: 'Things change, so the old plan stops working.', note: 'From the Lüshi Chunqiu: a man dropped his sword into a river, cut a mark on the side of the moving boat, and later dived in where the mark was.' },
+    fr: { phrase: 'Marquer la barque pour retrouver l’épée', cue: 'Où l’épée a-t-elle coulé ?', say: 'On ne se baigne jamais deux fois dans le même fleuve', meaning: 'Les choses changent, la vieille méthode ne marche plus.', note: 'Dans les Annales de Lü, un homme laisse tomber son épée dans le fleuve, fait une entaille sur la barque qui avance, puis plonge plus tard à l’endroit de l’entaille.' },
+    es: { phrase: 'Marcar la barca para buscar la espada', cue: '¿Dónde se hundió?', say: 'Nadie se baña dos veces en el mismo río', meaning: 'Las cosas cambian y el método de siempre deja de servir.', note: 'Según los Anales de Lü, un hombre dejó caer su espada al río, hizo una marca en la barca, que seguía avanzando, y luego se tiró al agua donde estaba la marca.' },
+  },
+  {
+    id: 'yu', chengyu: '滥竽充数', pinyin: 'làn yú chōng shù',
+    zh: { phrase: '滥竽充数', cue: '跟着乐队假装吹！', say: '滥竽充数', meaning: '没有真本事，混在行家里凑数。', note: '出自《韩非子》：齐宣王爱听三百人合奏竽，南郭先生不会吹也混进去。新王改成一个个独奏，他就跑了。' },
+    en: { phrase: 'Fake it in the pipe band', cue: 'Hold only when they play!', say: 'Just making up the numbers', meaning: 'Being there to fill a place without the real skill.', note: 'From Han Feizi: a king loved hearing three hundred pipers at once, so a man who could not play slipped in. When the next king asked for solos, he ran off.' },
+    fr: { phrase: 'Faire semblant dans l’orchestre', cue: 'Joue seulement avec eux !', say: 'Faire de la figuration', meaning: 'Être là pour faire nombre, sans vrai talent.', note: 'Chez Han Feizi, un roi aime écouter trois cents joueurs de yu ensemble. Un homme qui ne sait pas jouer s’y glisse. Quand le roi suivant demande des solos, il s’enfuit.' },
+    es: { phrase: 'Fingir en la banda de flautas', cue: '¡Toca solo cuando ellos tocan!', say: 'Hacer bulto', meaning: 'Estar solo para completar el grupo, sin saber hacerlo.', note: 'Según Han Feizi, a un rey le gustaba oír a trescientos músicos a la vez, y un hombre que no sabía tocar se coló entre ellos. Cuando el siguiente rey pidió solos, huyó.' },
+  },
+  {
+    id: 'fox', chengyu: '狐假虎威', pinyin: 'hú jiǎ hǔ wēi',
+    zh: { phrase: '狐假虎威', cue: '走在老虎前面！', say: '狐假虎威', meaning: '借别人的势力吓唬人。', note: '出自《战国策》：狐狸让老虎跟在身后走，百兽一见就跑，老虎以为大家怕的是狐狸。' },
+    en: { phrase: 'The fox borrows the tiger’s might', cue: 'Stay in front of the tiger!', say: 'An ass in a lion’s skin', meaning: 'Scaring people with power that belongs to someone else.', note: 'From the Zhanguo Ce: a fox walks ahead of a tiger, every animal runs away, and the tiger believes they fear the fox.' },
+    fr: { phrase: 'Le renard emprunte la force du tigre', cue: 'Reste devant le tigre !', say: 'L’âne vêtu de la peau du lion', meaning: 'Faire peur avec un pouvoir qui appartient à un autre.', note: 'Dans les Stratagèmes des Royaumes combattants, un renard marche devant un tigre. Tous les animaux s’enfuient, et le tigre croit que c’est le renard qu’ils craignent.' },
+    es: { phrase: 'El zorro se vale del tigre', cue: '¡Ve delante del tigre!', say: 'El asno vestido con la piel del león', meaning: 'Asustar con un poder que es de otro.', note: 'En las Estrategias de los Reinos Combatientes, un zorro camina delante de un tigre. Todos los animales huyen y el tigre cree que temen al zorro.' },
+  },
+  {
+    id: 'pots', chengyu: '破釜沉舟', pinyin: 'pò fǔ chén zhōu',
+    zh: { phrase: '破釜沉舟', cue: '全部砸掉！', say: '破釜沉舟', meaning: '不留退路，下定决心干到底。', note: '出自《史记》：项羽渡河后砸了锅、凿沉了船，只带三天干粮，士兵只能拼死一战。' },
+    en: { phrase: 'Break the pots, sink the boats', cue: 'Smash them all!', say: 'Burn your boats', meaning: 'Remove every way back and commit fully.', note: 'From the Records of the Grand Historian: after crossing a river, Xiang Yu had the cooking pots broken and the boats sunk, with three days of food left. His army had to win.' },
+    fr: { phrase: 'Casser les marmites, couler les barques', cue: 'Casse tout !', say: 'Brûler ses vaisseaux', meaning: 'Se couper toute retraite pour aller jusqu’au bout.', note: 'Dans les Mémoires historiques, Xiang Yu traverse un fleuve, fait casser les marmites et couler les barques, et ne garde que trois jours de vivres. Son armée n’a plus le choix.' },
+    es: { phrase: 'Romper las ollas, hundir las barcas', cue: '¡Rómpelo todo!', say: 'Quemar las naves', meaning: 'Cortarse la retirada para ir hasta el final.', note: 'En las Memorias históricas, Xiang Yu cruza un río, manda romper las ollas y hundir las barcas y se queda con comida para tres días. Su ejército tiene que ganar.' },
+  },
+  {
+    id: 'elephant', chengyu: '盲人摸象', pinyin: 'máng rén mō xiàng',
+    zh: { phrase: '盲人摸象', cue: '把整头象摸一遍！', say: '盲人摸象', meaning: '只看到一部分就以为是全部。', note: '出自佛经：几个盲人各摸大象一处，摸到腿的说像柱子，摸到耳朵的说像簸箕，谁也不服谁。' },
+    en: { phrase: 'Blind men feel the elephant', cue: 'Feel the whole elephant!', say: 'Can’t see the wood for the trees', meaning: 'Taking one part for the whole thing.', note: 'From a Buddhist parable: each blind man touches one part. The one at the leg says a pillar, the one at the ear says a winnowing basket, and none will agree.' },
+    fr: { phrase: 'Les aveugles touchent l’éléphant', cue: 'Touche tout l’éléphant !', say: 'L’arbre qui cache la forêt', meaning: 'Prendre une partie pour le tout.', note: 'Dans une parabole bouddhique, chaque aveugle touche une partie. Celui qui tient la patte parle d’un pilier, celui qui tient l’oreille d’un van, et aucun ne cède.' },
+    es: { phrase: 'Los ciegos tocan al elefante', cue: '¡Toca todo el elefante!', say: 'Los árboles no dejan ver el bosque', meaning: 'Tomar una parte por el todo.', note: 'En una parábola budista, cada ciego toca una parte. El de la pata dice que es una columna, el de la oreja que es un cesto de aventar, y ninguno cede.' },
+  },
+  {
+    id: 'charcoal', chengyu: '雪中送炭', pinyin: 'xuě zhōng sòng tàn',
+    zh: { phrase: '雪中送炭', cue: '把炭送过去！', say: '雪中送炭', meaning: '在别人最需要的时候帮一把。', note: '出自宋代范成大的诗《大雪送炭与芥隐》，写大雪天给朋友送炭。后人常拿它和锦上添花对比：锦上添花谁都会，雪中送炭才难得。' },
+    en: { phrase: 'Bring charcoal in the snow', cue: 'Carry the charcoal over!', say: 'A friend in need is a friend indeed', meaning: 'Helping right when someone needs it most.', note: 'From a poem by the Song dynasty poet Fan Chengda about sending charcoal to a friend in heavy snow. Later it was paired with adding flowers to silk, which anyone can do.' },
+    fr: { phrase: 'Porter du charbon sous la neige', cue: 'Apporte le charbon !', say: 'C’est dans le besoin qu’on reconnaît ses vrais amis', meaning: 'Aider quelqu’un au moment où il en a le plus besoin.', note: 'D’un poème de Fan Chengda, sous les Song, sur du charbon envoyé à un ami par grosse neige. On l’a ensuite opposé au fait d’ajouter des fleurs à la soie, ce que tout le monde sait faire.' },
+    es: { phrase: 'Llevar carbón en la nieve', cue: '¡Lleva el carbón!', say: 'En la necesidad se conoce al amigo de verdad', meaning: 'Ayudar justo cuando el otro más lo necesita.', note: 'De un poema de Fan Chengda, de la dinastía Song, sobre enviar carbón a un amigo en plena nevada. Después se contrapuso a adornar la seda con flores, algo que cualquiera sabe hacer.' },
+  },
+  {
+    id: 'snipe', chengyu: '鹬蚌相争', pinyin: 'yù bàng xiāng zhēng',
+    zh: { phrase: '鹬蚌相争', cue: '等它们咬住再撒网！', say: '鹬蚌相争，渔翁得利', meaning: '两边争个不停，让第三方捡了便宜。', note: '出自《战国策》：鹬去啄蚌，蚌夹住鹬的嘴，谁也不松口，渔夫走过来把两个一起抓走。' },
+    en: { phrase: 'The snipe and the clam fight', cue: 'Net them while they’re stuck!', say: 'Two dogs fight for a bone, and a third runs away with it', meaning: 'Two sides fight and a third one wins.', note: 'From the Zhanguo Ce: a snipe pecks at a clam, the clam clamps its beak, neither lets go, and a fisherman walks up and takes both.' },
+    fr: { phrase: 'La bécassine et la palourde se disputent', cue: 'Jette le filet quand ils luttent !', say: 'C’est le troisième larron qui en profite', meaning: 'Deux camps se battent et un troisième en profite.', note: 'Dans les Stratagèmes des Royaumes combattants, une bécassine pique une palourde, qui lui serre le bec. Aucune ne lâche, et un pêcheur les prend toutes les deux.' },
+    es: { phrase: 'La agachadiza y la almeja pelean', cue: '¡Echa la red cuando forcejean!', say: 'A río revuelto, ganancia de pescadores', meaning: 'Dos bandos pelean y un tercero sale ganando.', note: 'En las Estrategias de los Reinos Combatientes, una agachadiza picotea una almeja y la almeja le atrapa el pico. Ninguna suelta y un pescador se lleva a las dos.' },
+  },
 ];
 
 export const IDIOM_BY_ID: Record<string, Idiom> = Object.fromEntries(IDIOMS.map((i) => [i.id, i]));

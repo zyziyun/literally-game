@@ -14,6 +14,11 @@ import { KEY } from '../src/core/micros/cow';
 import { SPROUT_X } from '../src/core/micros/sprout';
 import { POND } from '../src/core/micros/fishwater';
 import { PIE_C } from '../src/core/micros/pie';
+import { WATER_Y } from '../src/core/micros/boatmark';
+import { zone } from '../src/core/micros/fox';
+import { CELL, EL_W, EL_H } from '../src/core/micros/elephant';
+import { COAL_HOME } from '../src/core/micros/charcoal';
+import { locked } from '../src/core/micros/snipe';
 
 type Bot = (s: any, f: number, inp: MicroInput) => void; // eslint-disable-line @typescript-eslint/no-explicit-any
 const tap = (inp: MicroInput, p: Pt) => { inp.taps.push(p); inp.releases.push(p); inp.pos = p; };
@@ -78,6 +83,22 @@ const BOTS: Record<string, Bot> = {
   horse: (s, _f, inp) => { const r = s.flowers.find((fl: { red: boolean }) => fl.red); if (r.x > 120 && r.x < 600) tap(inp, { x: r.x, y: r.y }); },
   muddyfish: (s, f, inp) => { if (f % 3 === 0) { const fi = s.fish.find((q: { caught: boolean; up: number }) => !q.caught && q.up > 0.2); if (fi) tap(inp, { x: fi.x, y: fi.y }); } },
   fishwater: (s, f, inp) => { if (f === 1) { inp.taps.push({ ...s.fish }); } inp.down = true; inp.pos = { x: POND.x, y: POND.y }; },
+  mountain: (_s, f, inp) => { if (f % 4 === 0) tap(inp, { x: 360, y: 500 }); },
+  boatmark: (s, f, inp) => { if (s.t > s.sinkT + 0.1 && f % 10 === 0) tap(inp, { x: s.swordX, y: WATER_Y + 160 }); },
+  yu: (s, _f, inp) => { inp.down = s.band; inp.pos = { x: 360, y: 600 }; },
+  fox: (s, _f, inp) => { inp.down = true; inp.pos = zone(s); },
+  pots: (s, f, inp) => { if (f % 6 === 0) { const p = s.pots.find((q: { broken: number }) => q.broken === 0); if (p) tap(inp, { x: p.x, y: p.y }); } },
+  elephant: (s, f, inp) => {
+    // Sweep the silhouette's box row by row.
+    const rows = [1.5, 4, 6.5].map((r) => s.y0 + r * CELL);
+    const seg = 34, row = Math.floor(f / seg) % rows.length, k = (f % seg) / (seg - 1);
+    const x = s.x0 + (row % 2 ? 1 - k : k) * EL_W * CELL;
+    inp.down = true; inp.pos = { x, y: rows[row] }; void EL_H;
+  },
+  charcoal: (s, f, inp) => {
+    if (f >= 2 && f < 24) { const k = (f - 2) / 20; inp.down = true; inp.pos = { x: COAL_HOME.x + (s.who.x - COAL_HOME.x) * Math.min(1, k), y: COAL_HOME.y + (s.who.y + 40 - COAL_HOME.y) * Math.min(1, k) }; }
+  },
+  snipe: (s, _f, inp) => { if (locked(s) && s.t > s.lockStart + 0.1) tap(inp, s.at); },
   pie: (_s, f, inp) => {
     if (f < 2) return;
     const k = f - 2;
