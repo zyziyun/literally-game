@@ -214,8 +214,9 @@ export function startApp(P: Platform, opts: AppOptions) {
     const fill = kind === 'primary' ? th.brand : kind === 'secondary' ? th.panel : 'rgba(0,0,0,0)';
     if (kind !== 'ghost') blob(ctx, th, () => rr(ctx, r.x, y, r.w, r.h, th.radius), fill, 0.8);
     if (focus === idx) { ctx.strokeStyle = th.warn; ctx.lineWidth = 4; rr(ctx, r.x - 6, y - 6, r.w + 12, r.h + 12, th.radius + 6); ctx.stroke(); }
-    const fs = size || Math.min(26, Math.max(19, r.h * 0.36));
+    let fs = size || Math.min(26, Math.max(19, r.h * 0.36));
     ctx.font = font(th, fs, false, 800);
+    while (fs > 17 && ctx.measureText(label).width > r.w - 24) { fs -= 1; ctx.font = font(th, fs, false, 800); }
     ctx.fillStyle = kind === 'primary' ? th.brandInk : th.ink;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -257,6 +258,7 @@ export function startApp(P: Platform, opts: AppOptions) {
   }
 
   // ---------- screens ----------
+  let menuStackH = 700;
   function drawMenu(w: number, h: number) {
     const wide = w >= 900 && w / h > 1.05;
     const key = today();
@@ -264,7 +266,9 @@ export function startApp(P: Platform, opts: AppOptions) {
 
     const heroW = wide ? Math.min(620, w * 0.48) : Math.min(560, w - 40);
     const heroX = wide ? Math.max(40, w * 0.06) : (w - heroW) / 2;
-    let y = wide ? Math.max(110, h * 0.18) : 96;
+    // Narrow screens: center the stack vertically using last frame's measured height.
+    const y0 = wide ? Math.max(110, h * 0.18) : Math.max(96, Math.min(h * 0.22, (h - menuStackH) / 2));
+    let y = y0;
     // Title in the brand color with a hard shadow, sized to the column.
     let titleSize = wide ? 84 : 56;
     ctx.font = font(th, titleSize, true);
@@ -320,6 +324,7 @@ export function startApp(P: Platform, opts: AppOptions) {
     button({ x: bx, y: by, w: half, h: bh }, `${M.album} ${progress.seen.length}/${IDIOMS.length}`, 'album', () => { albumScroll = 0; go('album'); }, 'secondary', wide ? 22 : 19);
     button({ x: bx + half + gap, y: by, w: half, h: bh }, M.howTo, 'howto', () => go('howto'), 'secondary', wide ? 22 : 19);
     by += bh + gap + 6;
+    if (!wide) menuStackH = by + 30 - y0;
     const st = streak(progress, key);
     if (st > 0) textBlock(ctx, th, `🔥 ${M.streak}: ${st}`, bx + bw / 2, by, bw, { size: 20, align: 'center', color: th.inkSoft, weight: 700 });
     // Drawn last so keyboard focus starts on the main actions.
