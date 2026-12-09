@@ -58,7 +58,8 @@ export function endlessOrder(ids: readonly string[], seed: number, count = 60): 
   const rng = makeRng(seed);
   const out: string[] = [];
   while (out.length < count) {
-    for (const id of rng.shuffle(ids)) if (out[out.length - 1] !== id) out.push(id);
+    // Avoid back-to-back repeats, unless there is only one game to pick from.
+    for (const id of rng.shuffle(ids)) if (ids.length < 2 || out[out.length - 1] !== id) out.push(id);
   }
   return out.slice(0, count);
 }

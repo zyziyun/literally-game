@@ -72,6 +72,12 @@ describe('endless run', () => {
     const o = endlessOrder(MICRO_IDS, 9, 200);
     for (let i = 1; i < o.length; i++) expect(o[i]).not.toBe(o[i - 1]);
   });
+  it('can repeat a single game without hanging', () => {
+    expect(endlessOrder(['needle'], 3, 5)).toEqual(['needle', 'needle', 'needle', 'needle', 'needle']);
+    const run = newRun('endless', ['needle'], 3);
+    step(run, 30);
+    expect(run.order.length).toBeGreaterThan(1);
+  });
   it('allows exactly one revive', () => {
     const run = newRun('endless', endlessOrder(MICRO_IDS, 5).filter((id) => !MICROS[id].survive), 5);
     step(run, 60);
