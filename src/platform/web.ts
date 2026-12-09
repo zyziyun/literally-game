@@ -1,5 +1,6 @@
 import type { AudioCtxLike, Platform, PointerEvt } from './types';
 import { CONFIG } from '../config';
+import { createFollowCard } from './xcard';
 
 declare global {
   interface Window {
@@ -13,6 +14,7 @@ export function createWebPlatform(canvas: HTMLCanvasElement, live: HTMLElement, 
   const ctx = canvas.getContext('2d')!;
   const resizeCbs: (() => void)[] = [];
   let actx: AudioCtxLike | null = null;
+  const followCard = createFollowCard();
   const fit = () => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     const w = window.innerWidth;
@@ -85,6 +87,7 @@ export function createWebPlatform(canvas: HTMLCanvasElement, live: HTMLElement, 
     },
     setBannerVisible: (v) => {
       banner.hidden = !v;
+      if (!v) followCard.place(null);
       if (v && CONFIG.web.adsenseClient && !banner.dataset.filled) {
         banner.dataset.filled = '1';
         try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch { /* blocked */ }
@@ -100,6 +103,7 @@ export function createWebPlatform(canvas: HTMLCanvasElement, live: HTMLElement, 
     },
     vibrate: (ms) => { try { navigator.vibrate?.(ms); } catch { /* unsupported */ } },
     announce: (t) => { live.textContent = t; },
+    followCard,
     track: (event, props) => { try { window.plausible?.(event, { props }); } catch { /* none */ } },
   };
 }

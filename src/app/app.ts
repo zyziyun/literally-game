@@ -551,7 +551,14 @@ export function startApp(P: Platform, opts: AppOptions) {
     const lw = wide ? w - lx - 40 : colW;
     let ly = wide ? 110 : y + 10;
     const rowH = wide ? 76 : 64;
-    const maxRows = Math.max(0, Math.floor((h - ly - (wide ? 30 : 110)) / (rowH + 10)));
+    // Web follow card: a slot above the ad slot, taken from the idiom list, never from the score or buttons.
+    const fw = wide ? lw : colW;
+    const fh = P.followCard?.height(fw) ?? 0;
+    const fy = h - 82 - fh;
+    const fits = fh > 0 && fy >= (wide ? 110 : y + 10);
+    P.followCard?.place(fits ? { x: wide ? lx : cx, y: fy, w: fw, h: fh } : null);
+    const listEnd = fits ? Math.min(h - (wide ? 30 : 110), fy - 10) : h - (wide ? 30 : 110);
+    const maxRows = Math.max(0, Math.floor((listEnd - ly) / (rowH + 10)));
     ids.slice(0, maxRows).forEach((id) => {
       const res = played.find((p) => p.id === id);
       const txt = IDIOM_BY_ID[id][loc].phrase;

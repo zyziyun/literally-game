@@ -33,6 +33,8 @@ export interface Platform {
   /** Text for screen readers; no-op on mini-game shells. */
   announce(text: string): void;
   track(event: string, props?: Record<string, string | number>): void;
+  /** Web only: the follow card on the result screen. Mini-game shells leave it out. */
+  followCard?: { height(width: number): number; place(slot: { x: number; y: number; w: number; h: number } | null): void };
 }
 
 /** Minimal audio surface; web uses AudioContext, wx/tt use createWebAudioContext. */
